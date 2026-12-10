@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="" style=""><head>
+<html lang="en" class="ps" style="--ps: 0.9883;"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — Ariane Mariane | Art &amp; Gestalt</title>
@@ -100,7 +100,7 @@
     position:fixed; left:50%; bottom:28px; transform:translateX(-50%); z-index:9990;
     background:#2B2523; color:#fff; font:600 .9rem/1.4 'Raleway',sans-serif;
     padding:12px 22px; border-radius:999px; box-shadow:0 8px 26px rgba(0,0,0,.25);
-    opacity:0; pointer-events:none; transition:opacity .25s ease; max-width:calc(100vw - 32px); text-align:center;
+    opacity:0; pointer-events:none; transition:opacity .25s ease; max-width:calc(calc(100 * var(--vw)) - 32px); text-align:center;
   }
   .lang-toast.show{ opacity:1; }
   @media (max-width:1020px){
@@ -112,11 +112,11 @@
     .topbar nav{ order:4; flex:1 0 100%; justify-content:space-between; gap:10px; margin-left:0; padding-bottom:2px; }
     .topbar nav a{ font-size:.8rem; }
   }
-  @media (max-width:500px){
+  @media (max-width:600px){
     .topbar .phone .ph-full{ display:none; }
     .topbar .phone .ph-short{ display:inline; }
   }
-  @media (max-width:420px){
+  @media (max-width:600px){
     .topbar{ padding:8px 14px; gap:8px 8px; }
     .topbar .brand img{ height:42px; }
     .topbar .lang-switch{ font-size:.74rem; }
@@ -126,15 +126,6 @@
     .topbar nav{ gap:6px; }
     .topbar nav a{ font-size:.72rem; }
   }
-  @media (max-width:340px){
-    .topbar{ padding:8px 10px; gap:8px 6px; }
-    .topbar .brand img{ height:36px; }
-    .topbar .lang-switch a{ padding:3px 5px; }
-    .topbar .phone{ font-size:.72rem; padding:5px 8px; }
-    .topbar .phone svg{ display:none; }
-    .topbar nav a{ font-size:.7rem; }
-  }
-
   .bubble{ position:absolute; pointer-events:none; user-select:none; z-index:0; }
 
   /* ============ À PROPOS ============ */
@@ -150,7 +141,7 @@
   }
   .ap-hero h1{
     font-family:var(--font-palatino); font-weight:700; color:var(--navy);
-    font-size:clamp(2.2rem,5vw,3.3rem); line-height:1.1; margin-bottom:.35em;
+    font-size:clamp(2.2rem,calc(5 * var(--vw)),3.3rem); line-height:1.1; margin-bottom:.35em;
   }
   .ap-hero .ap-sub{ font-weight:700; color:var(--ink); max-width:560px; margin:0 auto; text-align:center; }
 
@@ -177,7 +168,7 @@
   .ap-cta{ padding:34px 0 90px; text-align:center; position:relative; }
   .ap-cta .inner{ max-width:760px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
   .ap-cta .script{ display:block; font-size:2.6rem; line-height:1.1; margin-bottom:.2em; }
-  .ap-cta h2{ font-family:var(--font-palatino); font-weight:700; color:var(--navy); font-size:clamp(1.6rem,3.6vw,2.2rem); margin-bottom:.5em; }
+  .ap-cta h2{ font-family:var(--font-palatino); font-weight:700; color:var(--navy); font-size:clamp(1.6rem,calc(3.6 * var(--vw)),2.2rem); margin-bottom:.5em; }
   .ap-cta p{ text-align:center; }
   .ap-cta .actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:1.6em; }
   .btn.ghost{ background:transparent; color:var(--pink); box-shadow:inset 0 0 0 1.5px var(--pink); }
@@ -201,7 +192,7 @@
   footer .footer-links a:hover{ opacity:1; text-decoration:underline; }
 
   /* ============ RESPONSIVE ============ */
-  @media (max-width:900px){
+  @media (max-width:600px){
     .bubble{ display:none; }
     .ap-hero{ padding:34px 0 10px; }
     .ap-hero .portrait{ width:150px; height:150px; }
@@ -246,8 +237,8 @@
 .ap2-close p{ font-family:var(--font-body); font-weight:700; color:var(--navy); font-size:1.25rem; text-align:center; margin:0 0 .4em; }
 .ap2-banner{ position:relative; margin:0; line-height:0; }
 .ap2-banner img{ width:100%; height:auto; display:block; mix-blend-mode:multiply; }
-@media (min-width:901px){ html.ps .ap2-head h1{ font-size:2.2rem; } }
-@media (max-width:900px){
+@media (min-width:601px){ html.ps .ap2-head h1{ font-size:2.2rem; } }
+@media (max-width:600px){
   .ap2-hero{ min-height:0; padding:28px 24px 0; display:flex; flex-direction:column; align-items:center; }
   .ap2-portrait{ position:relative; left:auto; top:auto; width:270px; height:270px; margin:-26px auto -30px; }
   .ap2-head{ padding-top:0; margin-bottom:22px; }
@@ -261,9 +252,9 @@
 <style id="mobileCenterStyle">
 /* évite tout défilement horizontal causé par des éléments décalés/débordants */
 html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
-@media (max-width:900px){ html,body{ touch-action:pan-y pinch-zoom; } }
-/* ===== Mobile : centrage + confort tactile (≤ 900 px) ===== */
-@media (max-width:900px){
+@media (max-width:600px){ html,body{ touch-action:pan-y pinch-zoom; } }
+/* ===== Mobile : centrage + confort tactile (≤ 600 px) ===== */
+@media (max-width:600px){
   html{ -webkit-text-size-adjust:100%; }
   html.nav-open #editorToggleBtn{ display:none; }
   /* éléments décoratifs ajoutés à la volée (positionnés en absolu sur la page) */
@@ -284,9 +275,9 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
 }
 </style>
 <style id="mobileNavStyle">
-/* ===== Menu mobile (burger) : ≤ 900 px ===== */
+/* ===== Menu mobile (burger) : ≤ 600 px ===== */
 .nav-toggle, .nav-panel{ display:none; }
-@media (max-width:900px){
+@media (max-width:600px){
   .site-header{ position:sticky; top:0; }
   .topbar{ flex-wrap:nowrap; padding:6px 16px; gap:10px; align-items:center; }
   .topbar .brand{ order:1; margin-right:auto; }
@@ -346,7 +337,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
    Sur toute largeur supérieure à 900 px, le navigateur affiche exactement cette même composition,
    agrandie ou réduite dans la même proportion (voir le script #scaleScript).
    Ce bloc est additif : il ne modifie aucune règle existante et n'agit pas à 900 px et moins. */
-@media (min-width:901px){
+@media (min-width:601px){
   html{ overflow-y:scroll; }                       /* barre de défilement toujours réservée : largeur stable */
   html.ps body{ zoom:var(--ps,1); }
   /* tailles fixées à leur valeur de la largeur de référence (au lieu de clamp() fonction de vw) */
@@ -354,7 +345,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
   html.ps .ap-cta h2{font-size:2.2rem}
 }
 /* entre 901 et 1020 px : on garde la composition de 1280 px (menu sur une ligne, cartes en 3 colonnes) */
-@media (min-width:901px) and (max-width:1020px){
+@media (min-width:601px) and (max-width:1020px){
   html.ps .topbar{ padding:10px 40px; gap:28px; flex-wrap:nowrap; }
   html.ps .topbar .brand img{ height:70px; }
   html.ps .topbar .brand, html.ps .topbar .lang-switch, html.ps .topbar .phone, html.ps .topbar nav{ order:0; }
@@ -370,53 +361,64 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
    Le zoom proportionnel est désactivé (script #scaleScript) et la page est posée à sa
    largeur de référence (1280 px), pour que ce qui est déplacé corresponde exactement
    à ce qui sera affiché ensuite. L'aperçu téléphone de l'éditeur n'est pas concerné. */
-@media (min-width:901px){
+@media (min-width:601px){
   html:not(.editor-mobile-view) body.edit-mode{ width:1280px; margin-left:auto; margin-right:auto; }
 }
 </style>
+<style id="echelleUnique">
+/* ===== ÉCHELLE UNIQUE (toutes les largeurs) =====
+   La page est TOUJOURS composée à une largeur fixe : 390 px (écrans de 600 px et moins) ou 1280 px (au-delà),
+   puis agrandie ou réduite en entier par le script #scaleScript. Les positions réglées dans l'éditeur
+   restent donc justes sur tous les écrans. Ne pas ajouter de réglage propre à une taille d'écran. */
+:root{ --vw:12.8px; }
+@media (max-width:600px){ :root{ --vw:3.9px; } }
+html.ps{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html.ps body{ text-rendering:geometricPrecision; font-kerning:normal; width:var(--ref); margin-left:auto; margin-right:auto; zoom:var(--ps,1); position:relative; }
+html.ps footer{ box-shadow:0 0 0 100vmax var(--pink); clip-path:inset(0 -100vmax); }
+html.ps.ps-zoom{ overflow-x:auto !important; }
+</style>
 <script id="scaleScript">
-/* Échelle proportionnelle (écrans > 900 px) : la page est composée pour 1280 px et agrandie/réduite
-   dans la même proportion selon la largeur de la fenêtre.
-   Zoom du navigateur (Ctrl +/-, pincement) : il change la largeur CSS ET le devicePixelRatio. On le repère
-   grâce au devicePixelRatio et on GARDE alors l'échelle précédente, sinon la page se recalcule et
-   annule le zoom (impossible de dézoomer). L'échelle est mémorisée pour rester stable d'une page à l'autre. */
+/* Échelle unique : la page est composée à 1280 px (écrans > 600 px) ou 390 px (téléphones),
+   puis agrandie ou réduite en entier pour remplir la fenêtre.
+   AUCUNE échelle n'est mémorisée d'une page à l'autre : chaque page recalcule la sienne au chargement
+   (c'est la mémoire qui faisait déborder la page ou changer sa taille d'une page à l'autre).
+   Zoom du navigateur (Ctrl +/-) PENDANT la visite d'une page : l'échelle de départ est conservée pour que le zoom agisse. */
 (function(){
-  var r = document.documentElement, REF = 1280, KEY = 'am_ps';
-  var ps = null, dpr0 = null;
+  var r = document.documentElement, mem = null;
+  try{ localStorage.removeItem('am_ps'); sessionStorage.removeItem('am_ps2'); }catch(e){}   /* anciennes mémoires */
   function dpr(){ return Math.round((window.devicePixelRatio || 1) * 1000) / 1000; }
-  try{
-    var s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if(s && s.ps > 0 && s.dpr > 0 && Math.abs(s.dpr - dpr()) > 0.001){ ps = s.ps; dpr0 = s.dpr; }
-  }catch(e){}
-  function editing(){
-    return (document.body && document.body.classList.contains('edit-mode'))
-        || r.classList.contains('editor-mobile-view');
-  }
+  function mobilePreview(){ return r.classList.contains('editor-mobile-view'); }
+  function editing(){ return !!(document.body && document.body.classList.contains('edit-mode')); }
   function f(){
-    if (window.innerWidth > 900 && !editing()){
-      var d = dpr();
-      if(ps === null || Math.abs(d - dpr0) < 0.001){
-        /* vraie largeur de fenêtre (ou 100 % de zoom) : on recalcule */
-        ps = r.clientWidth / REF; dpr0 = d;
-        try{ localStorage.setItem(KEY, JSON.stringify({ps:ps, dpr:d})); }catch(e){}
-      }
-      /* sinon : zoom du navigateur, on conserve ps pour que la page rapetisse/grandisse vraiment */
-      r.style.setProperty('--ps', ps.toFixed(4));
-      r.classList.add('ps');
-    } else {
-      r.classList.remove('ps'); r.style.removeProperty('--ps');
+    if(mobilePreview()){   /* aperçu téléphone de l'éditeur : la page est déjà posée en 390 px */
+      r.classList.remove('ps','ps-zoom'); r.style.removeProperty('--ps'); r.style.removeProperty('--ref'); return;
     }
+    var phone = window.innerWidth <= 600, ref = phone ? 390 : 1280, w = r.clientWidth;
+    if(!w) return;
+    var ps = w / ref;
+    if(editing()){ ps = 1; }   /* mode édition : échelle 1, pour que l'élément suive exactement la souris */
+    else if(!phone){
+      /* même fenêtre mais densité de pixels différente = zoom du navigateur : on garde l'échelle de départ */
+      if(mem && Math.abs(mem.dpr - dpr()) > 0.001 && Math.abs(mem.ow - window.outerWidth) <= 2){ ps = mem.ps; }
+      else { mem = {ps:ps, dpr:dpr(), ow:window.outerWidth}; }
+    }
+    r.style.setProperty('--ref', ref + 'px');
+    r.style.setProperty('--ps', ps.toFixed(5));
+    r.classList.add('ps');
+    r.classList.toggle('ps-zoom', ps * ref > w + 2);
   }
+  var etat = '';
+  function suivreEditeur(){ var e = (editing()?'1':'0') + (mobilePreview()?'1':'0'); if(e !== etat){ etat = e; f(); } }
+  document.addEventListener('DOMContentLoaded', function(){
+    if(!window.MutationObserver) return;
+    var o = new MutationObserver(suivreEditeur);
+    o.observe(r, {attributes:true, attributeFilter:['class']});
+    o.observe(document.body, {attributes:true, attributeFilter:['class']});
+    suivreEditeur();
+  });
   f();
   window.addEventListener('resize', f);
-  window.addEventListener('DOMContentLoaded', function(){
-    f();
-    /* entrer ou sortir du mode édition remet ou enlève le zoom */
-    if (window.MutationObserver && document.body){
-      new MutationObserver(function(){ setTimeout(f, 0); })
-        .observe(document.body, {attributes:true, attributeFilter:['class']});
-    }
-  });
+  document.addEventListener('DOMContentLoaded', f);
   window.addEventListener('load', f);
 })();
 </script>
@@ -436,7 +438,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
   background:#fff; box-shadow:0 8px 26px rgba(60,30,50,.16); border:1px solid rgba(239,40,149,.14);
   font-size:.86rem; font-weight:600;
 }
-@media (max-width:900px){
+@media (max-width:600px){
   .nav-panel nav .nav-item{ display:block; width:100%; }
   .nav-panel nav .nav-item > a{ border-bottom:0; }
   .nav-panel nav .nav-sub{ position:static; opacity:1; visibility:visible; transform:none; padding:0; }
@@ -456,13 +458,13 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
 <style id="scriptCommeH1">
 /* Les phrases autrefois en script sont des titres H1 : même police et même taille que les H1 */
 .script, .ap-title{ font-family:var(--font-palatino) !important; font-size:3.3rem; line-height:1.12 !important; }
-@media (max-width:900px){ .script, .ap-title{ font-size:2.2rem; } }
+@media (max-width:600px){ .script, .ap-title{ font-size:2.2rem; } }
 </style>
 
 </head>
 <body class="">
 
-<div class="site-header" id="siteHeader">
+<div class="site-header is-scrolled" id="siteHeader">
 <div class="topbar">
   <a href="index.html" class="brand" aria-label="Ariane Mariane — Art &amp; Gestalt, home"><img src="../images/logo-ariane-mariane.png" alt="Ariane Mariane — Art &amp; Gestalt" width="520" height="320"></a>
   <nav>
@@ -473,7 +475,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
     <a href="apropos.html" class="active" aria-current="page">About</a>
     <a href="contact.html">Contact</a>
   </nav>
-  <div class="lang-switch" role="navigation" aria-label="Langue / Language / Sprache"><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/apropos.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/EN/apropos.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/DE/apropos.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div>
+  <div class="lang-switch" role="navigation" aria-label="Langue / Language / Sprache"><a href="../apropos.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="apropos.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="../DE/apropos.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div>
   <a href="tel:+33687810895" class="phone" aria-label="Call +33 (0)6 87 81 08 95"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"></path></svg><span class="ph-full">+33 (0)6 87 81 08 95</span><span class="ph-short">06 87 81 08 95</span></a>
 <button type="button" id="navToggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navPanel"><span></span><span></span><span></span></button></div>
 </div>
@@ -482,57 +484,57 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
   <section class="ap2-hero">
     <div class="ap2-portrait"><img src="../images/photo-apropos.png" alt="Portrait of Ariane Mariane, smiling, draped in a colourful felt piece" class="" style="transform: translate(0px, -16px) scale(1); --mx: 0px; --my: 48px; --mscale: 1;"></div>
     <div class="ap2-head">
-      <h1 class="" style="transform: translate(0px, 0px) scale(1); --mx: 0px; --my: -208px; --mscale: 1;">About</h1>
-      <p class="ap2-sub" style="transform: translate(0px, 24px) scale(1); --mx: 0px; --my: 8px; --mscale: 1; font-size: 23.664px !important;">Ariane Mariane<br>Artist &amp; Gestalt Practitioner</p>
+      <h1 class="" style="transform: translate(0px, 0px) scale(1); --mx: 0px; --my: -208px; --mscale: 1; text-align: center;">About</h1>
+      <p class="ap2-sub" style="transform: translate(0px, 24px) scale(1); --mx: 0px; --my: 8px; --mscale: 1; font-size: 23.664px !important; text-align: center;">Ariane Mariane<br>Artist &amp; Gestalt Practitioner</p>
     </div>
   </section>
 
   <section class="ap2-col">
-    <p class="ap2-intro" style="">Born in Germany and living in France for over 30 years, I find inspiration in encounters between cultures, languages, different worlds and nature. Curious and playful by nature, I love exploring, experimenting and discovering new ways of seeing and being in the world.</p>
-    <p class="ap2-intro">I welcome and accompany you in German, French and English on your journey of artistic and personal development and transformation.</p>
+    <p class="ap2-intro" style="text-align: left; transform: translate(0px, 0px) scale(1);">Born in Germany and living in France for over 30 years, I find inspiration in encounters between cultures, languages, different worlds and nature. Curious and playful by nature, I love exploring, experimenting and discovering new ways of seeing and being in the world.</p>
+    <p class="ap2-intro" style="text-align: left; transform: translate(0px, 0px) scale(1);">I welcome and accompany you in German, French and English on your journey of artistic and personal development and transformation.</p>
 
-    <h2>My journey into Art and self-discovery</h2>
-    <p>After studying architecture and working in textile design, I discovered feltmaking, an ancient technique of transforming raw wool into fabric. Fascinated by this process, I started creating wearable art and accessories in 2004 and later moved into visual art and sculpture.</p>
-    <p>Over the years, other materials and practices gradually found their way into my work, leading me towards mixed media textile arts and, more recently, freestyle intuitive art.</p>
-    <p><strong>Little by little, and always in the process of becoming, I am developing my own artistic language and my own way of creating.</strong></p>
-    <p>What I didn’t expect was that making art would also give me access to myself, to the person hidden behind layers of education, rules and other people's perceptions. ART made me question limits, embrace mistakes as doorways to new possibilities and develop my own standards for distinguishing between good and bad, right and wrong.</p>
-    <p><strong>Becoming an artist allowed me to reconnect with the playful innocence of my childhood.</strong></p>
-    <p>I believe that childlike innocence and curiosity lie at the heart of being an artist. When we engage with a material, allowing ourselves not to know where the path will lead, our inner explorer – the artist – can take over. And while our hands give shape to something that has never existed before, we often discover things within ourselves that we weren't aware of.</p>
-    <p><strong>It is not only the material that transforms beneath our hands. We, too, are transformed through the creative act.</strong></p>
-    <p>Making art has helped me discover my own singularity: what I love, what I value, what I enjoy doing, what I am good at and, last but not least, what I want to bring into this world.</p>
-    <p>However, discovering who I am was one thing. Accepting it and daring to live accordingly was another.</p>
+    <h2 class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">My journey into Art and self-discovery</h2>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">After studying architecture and working in textile design, I discovered feltmaking, an ancient technique of transforming raw wool into fabric. Fascinated by this process, I started creating wearable art and accessories in 2004 and later moved into visual art and sculpture.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Over the years, other materials and practices gradually found their way into my work, leading me towards mixed media textile arts and, more recently, freestyle intuitive art.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>Little by little, and always in the process of becoming, I am developing my own artistic language and my own way of creating.</strong></p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">What I didn’t expect was that making art would also give me access to myself, to the person hidden behind layers of education, rules and other people's perceptions. ART made me question limits, embrace mistakes as doorways to new possibilities and develop my own standards for distinguishing between good and bad, right and wrong.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>Becoming an artist allowed me to reconnect with the playful innocence of my childhood.</strong></p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">I believe that childlike innocence and curiosity lie at the heart of being an artist. When we engage with a material, allowing ourselves not to know where the path will lead, our inner explorer – the artist – can take over. And while our hands give shape to something that has never existed before, we often discover things within ourselves that we weren't aware of.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>It is not only the material that transforms beneath our hands. We, too, are transformed through the creative act.</strong></p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Making art has helped me discover my own singularity: what I love, what I value, what I enjoy doing, what I am good at and, last but not least, what I want to bring into this world.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">However, discovering who I am was one thing. Accepting it and daring to live accordingly was another.</p>
 
-    <h2>From ART to Gestalt</h2>
-    <p>My own experiences, together with my work as a workshop facilitator, made me curious about the relationship between creativity and personal transformation.</p>
-    <p>Growing up in Germany in a family where play and creativity were valued, I was surprised during my first workshops to discover that being playful, exploring freely and following our curiosity were not at all easy for everyone.</p>
-    <p><strong>I teach the same way I create.</strong> I don't give one solution or a ready-made formula. I show possibilities and encourage participants to experiment. For people who have spent their lives following recipes and believing that teachers know better or have all the answers, experimenting and following their inner compass can be quite confronting.</p>
-    <p>There was a lot of laughter in my workshops, but also tears and deep emotions. More than once, participants later told me that a workshop had changed their lives. Connecting with the playful child inside them gave them the courage to make important decisions: changing jobs, ending relationships, moving away or finally doing something they had been dreaming of for years.</p>
-    <p>I became curious about this side effect and started reading about creativity, psychology and art therapy. It was in Gestalt therapy that I found the answers I was looking for. I got hooked, began my own therapy and embarked on a three-and-a-half-year training to become a Gestalt practitioner.</p>
-    <p>Just as it had been with feltmaking 15 years earlier, I immediately knew I had to study Gestalt. And, just as with feltmaking, I jumped right in.</p>
-    <p>Through my own therapy and studies, I began to understand better how intuitive, spontaneous and playful creativity can help us loosen the grip of our minds and trust the guidance of our senses. It can reconnect us with our singularity, reveal things we may have left behind or given up along the way, and help us discover who we are becoming.</p>
-    <p>Gestalt also helped me understand how the creative process unfolds. While art allows us to make the invisible visible, Gestalt brings awareness to what emerges. Sharing our experience with another person might allow us to become more aware of our experiences and feelings.</p>
-    <p>In my case, Gestalt helps me accept the person I am becoming, a little differently and a little more uniquely every day.</p>
-    <p>And this singularity also shows in my art, the way I create and the way I live.</p>
-    <p><strong>I'm getting closer to accepting that I am not here to please. I'm here to create. And my work isn't there to please. It's here to tell.</strong></p>
-    <p>With this awareness comes courage, and this courage allows me to broaden my artistic palette and what I bring to this world. It gave me the courage to make a completely new start at nearly 55 years old. I bought a property to give shape to one of my dearest dreams: creating a place for unleashed creativity.</p>
+    <h2 class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">From ART to Gestalt</h2>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">My own experiences, together with my work as a workshop facilitator, made me curious about the relationship between creativity and personal transformation.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Growing up in Germany in a family where play and creativity were valued, I was surprised during my first workshops to discover that being playful, exploring freely and following our curiosity were not at all easy for everyone.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>I teach the same way I create.</strong> I don't give one solution or a ready-made formula. I show possibilities and encourage participants to experiment. For people who have spent their lives following recipes and believing that teachers know better or have all the answers, experimenting and following their inner compass can be quite confronting.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">There was a lot of laughter in my workshops, but also tears and deep emotions. More than once, participants later told me that a workshop had changed their lives. Connecting with the playful child inside them gave them the courage to make important decisions: changing jobs, ending relationships, moving away or finally doing something they had been dreaming of for years.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">I became curious about this side effect and started reading about creativity, psychology and art therapy. It was in Gestalt therapy that I found the answers I was looking for. I got hooked, began my own therapy and embarked on a three-and-a-half-year training to become a Gestalt practitioner.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Just as it had been with feltmaking 15 years earlier, I immediately knew I had to study Gestalt. And, just as with feltmaking, I jumped right in.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Through my own therapy and studies, I began to understand better how intuitive, spontaneous and playful creativity can help us loosen the grip of our minds and trust the guidance of our senses. It can reconnect us with our singularity, reveal things we may have left behind or given up along the way, and help us discover who we are becoming.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Gestalt also helped me understand how the creative process unfolds. While art allows us to make the invisible visible, Gestalt brings awareness to what emerges. Sharing our experience with another person might allow us to become more aware of our experiences and feelings.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">In my case, Gestalt helps me accept the person I am becoming, a little differently and a little more uniquely every day.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">And this singularity also shows in my art, the way I create and the way I live.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>I'm getting closer to accepting that I am not here to please. I'm here to create. And my work isn't there to please. It's here to tell.</strong></p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">With this awareness comes courage, and this courage allows me to broaden my artistic palette and what I bring to this world. It gave me the courage to make a completely new start at nearly 55 years old. I bought a property to give shape to one of my dearest dreams: creating a place for unleashed creativity.</p>
 
-    <h2 class="ap2-mixed">ARTventureLand &amp; ARTventureLab</h2>
-    <p><strong>ARTventureLand</strong> and <strong>ARTventureLab</strong> are playgrounds for grown-ups, where ART meets Gestalt and Gestalt meets ART, and where even the impossible may become possible.</p>
-    <p><strong>ARTventureLand</strong> is the physical place – my home and workshop – in the French countryside. This bright and inspiring space invites you to explore freely whatever comes to mind. I can accompany you in spontaneous drawing, free-flow painting, feltmaking, mixed media textile arts, collage, assemblage, free writing, stitching, papermaking, working with loam, dancing, performance and many other techniques.</p>
-    <p><strong>ARTventureLand is not a place to perform; it's a place to connect with yourself and others.</strong> Just as children invent their games, we will create our own unique ways of making art, so that you can create the singular art that only you can bring into this world.</p>
-    <p>As not everyone may be able or wish to come to my home base in France, I created <strong>ARTventureLab</strong>, the online counterpart of ARTventureLand. Join a laboratory to experiment with ART &amp; Gestalt from the comfort of your home!</p>
-    <p>In both spaces, I welcome you individually or as part of a group. Together, we define how much Gestalt and how much ART feels right for you, according to your needs and wishes.</p>
+    <h2 class="ap2-mixed" style="text-align: left; transform: translate(0px, 0px) scale(1);">ARTventureLand &amp; ARTventureLab</h2>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>ARTventureLand</strong> and <strong>ARTventureLab</strong> are playgrounds for grown-ups, where ART meets Gestalt and Gestalt meets ART, and where even the impossible may become possible.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>ARTventureLand</strong> is the physical place – my home and workshop – in the French countryside. This bright and inspiring space invites you to explore freely whatever comes to mind. I can accompany you in spontaneous drawing, free-flow painting, feltmaking, mixed media textile arts, collage, assemblage, free writing, stitching, papermaking, working with loam, dancing, performance and many other techniques.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>ARTventureLand is not a place to perform; it's a place to connect with yourself and others.</strong> Just as children invent their games, we will create our own unique ways of making art, so that you can create the singular art that only you can bring into this world.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">As not everyone may be able or wish to come to my home base in France, I created <strong>ARTventureLab</strong>, the online counterpart of ARTventureLand. Join a laboratory to experiment with ART &amp; Gestalt from the comfort of your home!</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">In both spaces, I welcome you individually or as part of a group. Together, we define how much Gestalt and how much ART feels right for you, according to your needs and wishes.</p>
 
-    <h2>What if…?</h2>
-    <p>My artistic practice has always been driven by this question. Today, it resonates with an invitation inspired by my Gestalt approach: <strong>Let's imagine that everything is possible…</strong></p>
-    <p>Let's embrace art and life with playful curiosity. We'll never know where our path will lead. And, as in art, it's not the final piece that matters, but the experience we have along the way.</p>
-    <p>I hope to welcome you one day into my world! Until then, take good care of the artist inside you!</p>
+    <h2 class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">What if…?</h2>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">My artistic practice has always been driven by this question. Today, it resonates with an invitation inspired by my Gestalt approach: <strong>Let's imagine that everything is possible…</strong></p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Let's embrace art and life with playful curiosity. We'll never know where our path will lead. And, as in art, it's not the final piece that matters, but the experience we have along the way.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">I hope to welcome you one day into my world! Until then, take good care of the artist inside you!</p>
 
-    <h2>Create · Navigate · Transform</h2>
-    <p>This is the common thread of my journey and of my Art &amp; Gestalt approach: letting art and creativity enrich our relationship with ourselves, with others and with the world, and staying open to what wants to emerge.</p>
+    <h2 class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Create · Navigate · Transform</h2>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">This is the common thread of my journey and of my Art &amp; Gestalt approach: letting art and creativity enrich our relationship with ourselves, with others and with the world, and staying open to what wants to emerge.</p>
   </section>
 
-  <div class="ap2-close"><p>Everything is an art of transformation</p></div>
+  <div class="ap2-close"><p class="" style="margin-left: auto; margin-right: auto; text-align: center;">Everything is an art of transformation</p></div>
   <div class="ap2-banner"><img src="../images/footer-apropos.png" alt="Ariane Mariane in six poses, draped in a large colourful felt piece, in front of a stone wall"></div>
 </main>
 
@@ -541,7 +543,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
   <p class="footer-name">Ariane Mariane</p>
   <p class="footer-address">15, rue Nationale</p>
   <p class="footer-address">72340 Loir en Vallée</p>
-  <div class="footer-lang" role="navigation" aria-label="Langue / Language / Sprache"><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/apropos.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/EN/apropos.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/DE/apropos.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div>
+  <div class="footer-lang" role="navigation" aria-label="Langue / Language / Sprache"><a href="../apropos.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="apropos.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="../DE/apropos.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div>
   <nav class="footer-links">
     <a href="informations-legales.html#mentions-legales">Legal notice</a>
     <a href="informations-legales.html#confidentialite">Privacy policy</a>
@@ -620,7 +622,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
     panel.querySelector('.nav-close').addEventListener('click', function(){ close(true); });
     panel.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a'); if(a && !a.hasAttribute('data-lang')) close(false); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && document.documentElement.classList.contains('nav-open')) close(true); });
-    window.addEventListener('resize', function(){ if(window.innerWidth > 900) close(false); });
+    window.addEventListener('resize', function(){ if(window.innerWidth > 600) close(false); });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
@@ -670,4 +672,4 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
     <a href="../blog/blog.html">Blog</a>
     <a href="apropos.html" class="active" aria-current="page">About</a>
     <a href="contact.html">Contact</a>
-  </nav><div class="nav-lang" role="navigation" aria-label="Langue / Language / Sprache"><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/apropos.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/EN/apropos.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/DE/apropos.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div><a class="nav-call" href="tel:+33687810895"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"></path></svg><span>+33 (0)6 87 81 08 95</span></a></div></body></html>
+  </nav><div class="nav-lang" role="navigation" aria-label="Langue / Language / Sprache"><a href="../apropos.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="apropos.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="../DE/apropos.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div><a class="nav-call" href="tel:+33687810895"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"></path></svg><span>+33 (0)6 87 81 08 95</span></a></div></body></html>

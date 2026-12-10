@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="ps ps-zoom" style="--ref: 1280px; --ps: 1.00000;"><head>
+<html lang="en" class="ps" style="--ref: 1280px; --ps: 0.98828;"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ARTventureLand — Art &amp; Gestalt retreats, creative holidays and workshops in the Loir Valley | Ariane Mariane</title>
@@ -642,11 +642,15 @@ html.ps footer{ box-shadow:0 0 0 100vmax var(--pink); clip-path:inset(0 -100vmax
 html.ps.ps-zoom{ overflow-x:auto !important; }
 </style>
 <script id="scaleScript">
+/* Échelle unique : la page est composée à 1280 px (écrans > 600 px) ou 390 px (téléphones),
+   puis agrandie ou réduite en entier pour remplir la fenêtre.
+   AUCUNE échelle n'est mémorisée d'une page à l'autre : chaque page recalcule la sienne au chargement
+   (c'est la mémoire qui faisait déborder la page ou changer sa taille d'une page à l'autre).
+   Zoom du navigateur (Ctrl +/-) PENDANT la visite d'une page : l'échelle de départ est conservée pour que le zoom agisse. */
 (function(){
-  var r = document.documentElement, KEY = 'am_ps2';
+  var r = document.documentElement, mem = null;
+  try{ localStorage.removeItem('am_ps'); sessionStorage.removeItem('am_ps2'); }catch(e){}   /* anciennes mémoires */
   function dpr(){ return Math.round((window.devicePixelRatio || 1) * 1000) / 1000; }
-  var mem = null;
-  try{ mem = JSON.parse(sessionStorage.getItem(KEY) || 'null'); }catch(e){}
   function mobilePreview(){ return r.classList.contains('editor-mobile-view'); }
   function editing(){ return !!(document.body && document.body.classList.contains('edit-mode')); }
   function f(){
@@ -658,10 +662,9 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
     var ps = w / ref;
     if(editing()){ ps = 1; }   /* mode édition : échelle 1, pour que l'élément suive exactement la souris */
     else if(!phone){
-      /* Zoom du navigateur (Ctrl +/-) : même fenêtre, densité de pixels différente.
-         On garde alors l'échelle précédente pour que le zoom reste possible ; la composition, elle, ne bouge pas. */
+      /* même fenêtre mais densité de pixels différente = zoom du navigateur : on garde l'échelle de départ */
       if(mem && Math.abs(mem.dpr - dpr()) > 0.001 && Math.abs(mem.ow - window.outerWidth) <= 2){ ps = mem.ps; }
-      else { mem = {ps:ps, dpr:dpr(), ow:window.outerWidth}; try{ sessionStorage.setItem(KEY, JSON.stringify(mem)); }catch(e){} }
+      else { mem = {ps:ps, dpr:dpr(), ow:window.outerWidth}; }
     }
     r.style.setProperty('--ref', ref + 'px');
     r.style.setProperty('--ps', ps.toFixed(5));
@@ -706,7 +709,7 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
     <a href="apropos.html">About</a>
     <a href="contact.html">Contact</a>
   </nav>
-  <div class="lang-switch" role="navigation" aria-label="Langue / Language / Sprache"><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/ARTLAND.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/EN/ARTLAND.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/DE/ARTLAND.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div>
+  <div class="lang-switch" role="navigation" aria-label="Langue / Language / Sprache"><a href="../ARTLAND.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="ARTLAND.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="../DE/ARTLAND.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div>
   <a href="tel:+33687810895" class="phone" aria-label="Call +33 (0)6 87 81 08 95"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"></path></svg><span class="ph-full">+33 (0)6 87 81 08 95</span><span class="ph-short">06 87 81 08 95</span></a>
 <button type="button" id="navToggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navPanel"><span></span><span></span><span></span></button></div>
 </div>
@@ -724,9 +727,9 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
   <div class="container">
     <div class="intro-hero-grid">
       <div>
-        <h1 class="artland-brand serif ft-palatino" style="transform: translate(61px, -84px) scale(1.15); --mx: 0px; --my: -40px; --mscale: 1;"><span class="art">ART</span><span class="venture">ventureLand</span></h1>
-        <p class="hero-subtitle label-pink" style="transform: translate(66px, -68px) scale(1.2); --mx: 0px; --my: -40px; --mscale: 1; color: rgb(0, 0, 0); font-size: 17.28px !important; max-width: 610px;">Art &amp; Gestalt retreats, creative holidays and workshops in the Loir Valley</p>
-        <p class="" style="transform: translate(10px, -66px) scale(1); --mx: 0px; --my: -32px; --mscale: 1; max-width: 720px;">In the heart of the beautiful Loir Valley, ARTventureLand invites you to step away from everyday life and enjoy a creative, inspiring and nourishing getaway.<br><br><strong>Artistic discoveries, immersive workshops and moments of sharing invite you to slow down, experiment, play and reconnect with your own unique creativity, while making space for yourself, new experiences and fresh inspiration.</strong><br><br>Through art and Gestalt, we explore colours, materials, sensations and the many ways of expressing what lives within us. With curiosity, intuition and a willingness to experiment, we let things emerge rather than trying to get them right.<br><br>I accompany you along the way, at your own pace and in tune with what you need, creating a space where you can explore freely, feel welcome, reconnect with yourself and nurture your own resources.</p><p></p>
+        <h1 class="artland-brand serif ft-palatino" style="transform: translate(61px, -84px) scale(1.15); --mx: 0px; --my: -40px; --mscale: 1; text-align: left;"><span class="art">ART</span><span class="venture">ventureLand</span></h1>
+        <p class="hero-subtitle label-pink" style="transform: translate(65.8px, -68px) scale(1.2); --mx: 0px; --my: -40px; --mscale: 1; color: rgb(0, 0, 0); max-width: 610px; font-size: 17.28px !important; text-align: left;">Art &amp; Gestalt retreats, creative holidays and workshops in the Loir Valley</p>
+        <p class="" style="transform: translate(4.8px, -66px) scale(1); --mx: 0px; --my: -32px; --mscale: 1; max-width: 720px; text-align: left;">In the heart of the beautiful Loir Valley, ARTventureLand invites you to step away from everyday life and enjoy a creative, inspiring and nourishing getaway.<br><br><strong>Artistic discoveries, immersive workshops and moments of sharing invite you to slow down, experiment, play and reconnect with your own unique creativity, while making space for yourself, new experiences and fresh inspiration.</strong><br><br>Through art and Gestalt, we explore colours, materials, sensations and the many ways of expressing what lives within us. With curiosity, intuition and a willingness to experiment, we let things emerge rather than trying to get them right.<br><br>I accompany you along the way, at your own pace and in tune with what you need, creating a space where you can explore freely, feel welcome, reconnect with yourself and nurture your own resources.</p><p></p>
         
       </div>
       <div class="intro-hero-illustration">
@@ -746,13 +749,13 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
       </div>
       <div class="pourquoi-text">
         <p class="script" style="transform: translate(-157px, -102px) scale(0.95); --mx: 0px; --my: 0px; --mscale: 0.8; --mMT: -163px; max-width: 730px; margin-left: 0px; margin-right: auto; text-align: left; position: relative; z-index: 200; font-size: 31.68px !important;" data-boost-added="1">Let your creativity take the lead</p>
-        <p class="souscat label" style="transform: translate(-138px, -129px) scale(1); --mx: 0px; --my: -16px; --mscale: 1;">ARTventureLand is for you if you…</p>
+        <p class="souscat label" style="transform: translate(-142px, -129px) scale(1); --mx: 0px; --my: -16px; --mscale: 1; text-align: left;">ARTventureLand is for you if you…</p>
         <ul class="check-list">
-          <li class="" style="transform: translate(-137px, -128px) scale(1); --mx: 0px; --my: -24px; --mscale: 1;">Want to explore your creativity or discover something new.</li>
-          <li class="" style="transform: translate(-139px, -131px) scale(1); --mx: 0px; --my: -32px; --mscale: 1; max-width: 760px;">Need to step away from everyday life, take a pause and reconnect with yourself.</li>
-          <li class="" style="transform: translate(-140px, -133px) scale(1); --mx: 0px; --my: -40px; --mscale: 1;">Are searching for answers or simply have questions.</li>
-          <li class="" style="transform: translate(-139px, -128px) scale(1); --mx: 0px; --my: -48px; --mscale: 1;">Are curious about what might emerge when you let go of expectations.</li>
-          <li class="" style="transform: translate(-139px, -126px) scale(1); max-width: 540px; --mx: 0px; --my: -56px; --mscale: 1;">Want to be present in the here and now and lose yourself in the joy of play!<br></li>
+          <li class="" style="transform: translate(-138.2px, -128px) scale(1); --mx: 0px; --my: -24px; --mscale: 1; text-align: left;">Want to explore your creativity or discover something new.</li>
+          <li class="" style="transform: translate(-138.2px, -131px) scale(1); --mx: 0px; --my: -32px; --mscale: 1; max-width: 760px; text-align: left;">Need to step away from everyday life, take a pause and reconnect with yourself.</li>
+          <li class="" style="transform: translate(-138.2px, -133px) scale(1); --mx: 0px; --my: -40px; --mscale: 1; text-align: left;">Are searching for answers or simply have questions.</li>
+          <li class="" style="transform: translate(-138.2px, -128px) scale(1); --mx: 0px; --my: -48px; --mscale: 1; text-align: left;">Are curious about what might emerge when you let go of expectations.</li>
+          <li class="" style="transform: translate(-138.2px, -126px) scale(1); max-width: 540px; --mx: 0px; --my: -56px; --mscale: 1; text-align: left;">Want to be present in the here and now and lose yourself in the joy of play!<br></li>
         </ul>
       </div>
     </div>
@@ -820,19 +823,19 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
 
     <div class="trio-grid">
       <div class="trio-card">
-        <img src="../images/photo-ariane-artventure-round.png" alt="Ariane Mariane presenting one of her textile creations, round portrait on a blue background" class="" style="transform: translate(5px, -401px) scale(1); --mx: 0px; --my: -200px; --mscale: 1;">
-        <h4 class="label-pink" style="transform: translate(4px, -389px) scale(1); --mx: 0px; --my: -192px; --mscale: 1;">Your individual ARTventure</h4>
-        <p class="" style="transform: translate(5px, -390px) scale(1); --mx: 0px; --my: -192px; --mscale: 1;" data-mid="8">An ARTventure designed and created around your wishes, your pace and what you'd like to explore.</p>
+        <img src="../images/photo-ariane-artventure-round.png" alt="Ariane Mariane presenting one of her textile creations, round portrait on a blue background" class="" style="transform: translate(5px, -396.7px) scale(1); --mx: 0px; --my: -200px; --mscale: 1;">
+        <h4 class="label-pink" style="transform: translate(5px, -392px) scale(1); --mx: 0px; --my: -192px; --mscale: 1; text-align: center;">Your individual ARTventure</h4>
+        <p class="" style="transform: translate(5px, -390px) scale(1); --mx: 0px; --my: -192px; --mscale: 1; text-align: center;" data-mid="8">An ARTventure designed and created around your wishes, your pace and what you'd like to explore.</p>
       </div>
       <div class="trio-card">
-        <img src="../images/photo-atelier-groupe-feutre.png" alt="Group working on felting in the studio" class="img-rect" style="transform: translate(7.60626px, -392px) scale(0.95); --mx: 0px; --my: -184px; --mscale: 1;">
-        <h4 class="label-pink" style="transform: translate(7.60312px, -392px) scale(1); --mx: 0px; --my: -192px; --mscale: 1;">With friends or as a group</h4>
-        <p class="" style="transform: translate(15.6031px, -389px) scale(1); --mx: 0px; --my: -192px; --mscale: 1;" data-mid="7">Share an ARTventure with a friend or your own group, with increasingly attractive rates as the group grows.</p>
+        <img src="../images/photo-atelier-groupe-feutre.png" alt="Group working on felting in the studio" class="img-rect" style="transform: translate(15.6px, -392px) scale(0.95); --mx: 0px; --my: -184px; --mscale: 1;">
+        <h4 class="label-pink" style="transform: translate(15.6px, -392px) scale(1); --mx: 0px; --my: -192px; --mscale: 1; text-align: center;">With friends or as a group</h4>
+        <p class="" style="transform: translate(15.6px, -389px) scale(1); --mx: 0px; --my: -192px; --mscale: 1; text-align: center;" data-mid="7">Share an ARTventure with a friend or your own group, with increasingly attractive rates as the group grows.</p>
       </div>
       <div class="trio-card">
-        <img src="../images/photo-groupe-echarpes.png" alt="Group of smiling women wearing handmade felt scarves" class="img-rect" style="transform: translate(4px, -410px) scale(1); --mx: 0px; --my: -216px; --mscale: 1;">
-        <h4 class="label-pink" style="transform: translate(1px, -389px) scale(1); --mx: 0px; --my: -216px; --mscale: 1;">Join a group</h4>
-        <p class="" style="transform: translate(6px, -387px) scale(1); --mx: 0px; --my: -216px; --mscale: 1;" data-mid="9">Fancy embarking on an ARTventure with others? <a href="stages.html">Discover the themed workshops</a> and/or sign up to my newsletter to hear about upcoming experiences.</p>
+        <img src="../images/photo-groupe-echarpes.png" alt="Group of smiling women wearing handmade felt scarves" class="img-rect" style="transform: translate(6px, -396.7px) scale(1); --mx: 0px; --my: -216px; --mscale: 1;">
+        <h4 class="label-pink" style="transform: translate(6px, -392px) scale(1); --mx: 0px; --my: -216px; --mscale: 1; text-align: center;">Join a group</h4>
+        <p class="" style="transform: translate(6px, -387px) scale(1); --mx: 0px; --my: -216px; --mscale: 1; text-align: center;" data-mid="9">Fancy embarking on an ARTventure with others? <a href="stages.html">Discover the themed workshops</a> and/or sign up to my newsletter to hear about upcoming experiences.</p>
       </div>
     </div>
   </div>
@@ -842,10 +845,10 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
 <section class="formules">
   <div class="container">
     <img class="bandeau-full" src="../images/bandeau-mains-couture-feutre.png" alt="Hands sewing a piece of blue and purple felt" style="transform: translate(-13.4px, -460px) scale(1.2); --mx: -8px; --my: -216px; --mscale: 1.2; --mMT: -50px;">
-    <h2 class="serif" style="transform: translate(7.6px, -444px) scale(1); --mx: 0px; --my: -208px; --mscale: 1; color: rgb(239, 40, 149); margin-left: auto; margin-right: auto; text-align: center; max-width: 590px;">Tailor-made Art &amp; Gestalt Retreats</h2>
-    <p class="souscat label" style="transform: translate(7.6px, -448px) scale(1); --mx: 0px; --my: -184px; --mscale: 1;">PACKAGES &amp; PRICING</p>
-    <p class="" style="transform: translate(7.6px, -468px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -208px; --mscale: 1;" data-mid="6"><b><br>The prices below are indicative and apply to individual experiences.<br><br>All materials, as well as drinks and light refreshments, are included.</b><br><br><b>Accommodation is not included. <br></b>A selection of nearby guesthouses and hotels can be provided upon request.<br></p><p dir="ltr" style="transform: translate(7.6px, -468px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -200px; --mscale: 1;" class=""><strong>An ARTventure is even more fun when shared!<br></strong>Bring your friends and enjoy discounts of 30% to 60%, depending on the size of your group.<br><br></p>
-<p class="after-text-cta" style="transform: translate(7.6px, -468px) scale(1); --mx: 0px; --my: 0px; --mscale: 1; margin: 0px; text-align: left; position: relative;"><a href="contact.html" class="btn" style="transform: translate(480px, -8px) scale(1); --mx: 0px; --my: -216px; --mscale: 1; margin-left: auto; margin-right: auto; text-align: center;">Contact</a></p><p></p>
+    <h2 class="serif" style="transform: translate(0px, -444px) scale(1); --mx: 0px; --my: -208px; --mscale: 1; color: rgb(239, 40, 149); margin-left: auto; margin-right: auto; text-align: center; max-width: 590px;">Tailor-made Art &amp; Gestalt Retreats</h2>
+    <p class="souscat label" style="transform: translate(-6px, -448px) scale(1); --mx: 0px; --my: -184px; --mscale: 1; text-align: left;">PACKAGES &amp; PRICING</p>
+    <p class="" style="transform: translate(-6px, -468px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -208px; --mscale: 1; text-align: left;" data-mid="6"><b><br>The prices below are indicative and apply to individual experiences.<br><br>All materials, as well as drinks and light refreshments, are included.</b><br><br><b>Accommodation is not included. <br></b>A selection of nearby guesthouses and hotels can be provided upon request.<br></p><p dir="ltr" style="transform: translate(-6px, -468px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -200px; --mscale: 1; text-align: left;" class=""><strong>An ARTventure is even more fun when shared!<br></strong>Bring your friends and enjoy discounts of 30% to 60%, depending on the size of your group.<br><br></p>
+<p class="after-text-cta" style="transform: translate(7.6px, -468px) scale(1); --mx: 0px; --my: 0px; --mscale: 1; margin: 0px; text-align: left; position: relative;"><a href="contact.html" class="btn" style="transform: translate(483.1px, -8px) scale(1); --mx: 0px; --my: -216px; --mscale: 1; margin-left: auto; margin-right: auto; text-align: center;">Contact</a></p><p></p>
     
     
     <ul class="reduc-list">
@@ -907,22 +910,22 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
       <a href="contact.html" class="btn" style="transform: translate(0px, -432px) scale(1); --mx: 0px; --my: -176px; --mscale: 1;">Contact</a>
     </div>
     <p class="note-ps" style="color: rgb(0, 0, 0); text-align: center; margin-left: auto; margin-right: auto; transform: translate(0px, -440px) scale(1); --mx: 0px; --my: -184px; --mscale: 1;" data-mid="10"><strong>P.S. I love making the impossible possible!</strong> <br>If the price is a barrier for you, don't hesitate to get in touch. Perhaps we can find a solution together!</p>
-    <p class="souscat label" style="transform: translate(0px, -402px) scale(1); --mx: 0px; --my: -170px; --mscale: 1;">Before embarking on an ARTventure together, let's take a little time to get to know each other!</p>
-    <p class="" style="transform: translate(0px, -410px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -170px; --mscale: 1; max-width: 600px;">I offer a free, no-obligation 20-minute introductory call to talk about your wishes, what inspires you, and what you'd like to create or explore.</p>
-    <p class="" style="transform: translate(0px, -418px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -170px; --mscale: 1; max-width: 600px;">Together, we'll imagine the ARTventure that feels right for you.</p>
-    <p class="" style="transform: translate(0px, -426px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -170px; --mscale: 1;"><strong>This conversation is free of charge, with no commitment.</strong></p>
+    <p class="souscat label" style="transform: translate(-6px, -402px) scale(1); --mx: 0px; --my: -170px; --mscale: 1; text-align: left;">Before embarking on an ARTventure together, let's take a little time to get to know each other!</p>
+    <p class="" style="transform: translate(-6px, -410px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -170px; --mscale: 1; max-width: 600px; text-align: left;">I offer a free, no-obligation 20-minute introductory call to talk about your wishes, what inspires you, and what you'd like to create or explore.</p>
+    <p class="" style="transform: translate(-6px, -418px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -170px; --mscale: 1; max-width: 600px; text-align: left;">Together, we'll imagine the ARTventure that feels right for you.</p>
+    <p class="" style="transform: translate(-6px, -426px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -170px; --mscale: 1; text-align: left;"><strong>This conversation is free of charge, with no commitment.</strong></p>
     <div class="cta-row" style="margin-top:26px;">
       <a href="contact.html" class="btn" style="transform: translate(-264px, -418px) scale(1); --mx: 0px; --my: -162px; --mscale: 1;">Contact</a>
     </div>
-    <h3 class="label-pink" style="transform: translate(0px, -404px) scale(1); color: rgb(0, 0, 0); font-weight: 700; --mx: 0px; --my: -150px; --mscale: 1;">Solo or in a group</h3>
-    <p class="" style="transform: translate(0px, -412px) scale(1); --mx: 0px; --my: -150px; --mscale: 1; max-width: 600px;">ARTventureLand can be experienced on your own, with friends or as a group, depending on what you're looking for: precious time for yourself, a little cocoon in which to recharge and feel supported, or the vibrancy, inspiration and stimulation of a shared ARTventure.</p>
+    <h3 class="label-pink" style="transform: translate(-6px, -404px) scale(1); color: rgb(0, 0, 0); font-weight: 700; --mx: 0px; --my: -150px; --mscale: 1; text-align: left;">Solo or in a group</h3>
+    <p class="" style="transform: translate(-6px, -412px) scale(1); --mx: 0px; --my: -150px; --mscale: 1; max-width: 600px; text-align: left;">ARTventureLand can be experienced on your own, with friends or as a group, depending on what you're looking for: precious time for yourself, a little cocoon in which to recharge and feel supported, or the vibrancy, inspiration and stimulation of a shared ARTventure.</p>
 
   </div>
 </section>
 
 <!-- ============ PARENTHESES RESSOURCANTES ============ -->
 <section class="parentheses" style="margin-bottom: -79.5737px; --mMarginBottom: 0px;">
-  <div class="container"><h2 class="serif" style="transform: translate(37px, -447px) scale(1.1); --mx: 0px; --my: -160px; --mscale: 1; --mMT: -55px; margin-left: 0px; margin-right: auto; text-align: left;" data-mid="1">ARTventureLand<br></h2><h2 class="serif" style="transform: translate(-3px, -479px) scale(1); --mx: 0px; --my: -136px; --mscale: 1; --mMT: -55px; color: rgb(0, 0, 0); max-width: 520px; margin-left: 0px; margin-right: auto; text-align: left; font-size: 20.16px !important;" data-mid="1">A place for creative, joyful and vibrant experiences.</h2>
+  <div class="container"><h2 class="serif" style="transform: translate(35px, -447px) scale(1.1); --mx: 0px; --my: -160px; --mscale: 1; --mMT: -55px; margin-left: 0px; margin-right: auto; text-align: left;" data-mid="1">ARTventureLand<br></h2><h2 class="serif" style="transform: translate(-6px, -479px) scale(1); --mx: 0px; --my: -136px; --mscale: 1; --mMT: -55px; color: rgb(0, 0, 0); max-width: 520px; margin-left: 0px; margin-right: auto; text-align: left; font-size: 20.16px !important;" data-mid="1">A place for creative, joyful and vibrant experiences.</h2>
     
 
     <div class="parentheses-grid">
@@ -945,15 +948,15 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
 <!-- ============ AU-DELA DE L'ATELIER ============ -->
 <section class="au-dela" style="margin-bottom: -902.4px; --mMarginBottom: -326.2978820800781px;">
   <div class="container">
-    <h3 class="label-pink" style="transform: translate(87.6px, -126px) scale(1.15); --mx: 0px; --my: -168px; --mscale: 1; font-size: 21.16px !important;">ARTventure beyond the studio</h3>
-    <p class="souscat" style="transform: translate(200px, -105px) scale(1.35); --mx: 0px; --my: -160px; --mscale: 1; margin-left: 0px; margin-right: auto; text-align: left;" data-mid="3">EXPLORE · WANDER · FIND INSPIRATION</p>
+    <h3 class="label-pink" style="transform: translate(76.5px, -126px) scale(1.15); --mx: 0px; --my: -168px; --mscale: 1; font-size: 21.16px !important; text-align: left;">ARTventure beyond the studio</h3>
+    <p class="souscat" style="transform: translate(186.5px, -105px) scale(1.35); --mx: 0px; --my: -160px; --mscale: 1; margin-left: 0px; margin-right: auto; text-align: left;" data-mid="3">EXPLORE · WANDER · FIND INSPIRATION</p>
 
     <img class="bandeau-full" src="../images/bandeau-villages-patrimoine.jpg" alt="Troglodyte village, medieval ruins, a mill on the Loir and a château of the Loir valley" style="transform: translate(-296.4px, -685px) scale(0.65); --mx: 0px; --my: -160px; --mscale: 1.2;">
 
-    <p class="" style="transform: translate(10px, -692px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -168px; --mscale: 1;"><strong>Nestled in the heart of the Loir Valley, ARTventureLand invites you to extend your experience beyond the studio, along the paths, through the villages and into the landscapes that surround it.</strong> Vineyards, hillsides, forests and villages built from tuffeau stone make up a landscape full of character and inspiration.<br><br>Let the surroundings feed your creativity: wander, discover, breathe, marvel… and above all, let yourself be surprised!</p>
+    <p class="" style="transform: translate(-6px, -692px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -168px; --mscale: 1; text-align: left;"><strong>Nestled in the heart of the Loir Valley, ARTventureLand invites you to extend your experience beyond the studio, along the paths, through the villages and into the landscapes that surround it.</strong> Vineyards, hillsides, forests and villages built from tuffeau stone make up a landscape full of character and inspiration.<br><br>Let the surroundings feed your creativity: wander, discover, breathe, marvel… and above all, let yourself be surprised!</p>
     
 
-    <span class="script" style="transform: translate(8px, -682px) scale(1); --mx: 0px; --my: -160px; --mscale: 1; font-size: 28.8px !important;" data-mid="4">Discover</span>
+    <span class="script" style="transform: translate(-6px, -682px) scale(1); --mx: 0px; --my: -160px; --mscale: 1; font-size: 28.8px !important; text-align: left;" data-mid="4">Discover</span>
 
     <div class="decouvrir-grid" style="--mMT: 0px;">
       <div>
@@ -961,7 +964,7 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
         
       </div>
       <div>
-        <h4 class="label-pink" style="transform: translate(63px, -665px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -176px; --mscale: 1; margin-left: 0px; margin-right: auto; text-align: left; max-width: 400px;" data-mid="12">Art &amp; crafts<br><span style="font-weight: 400; letter-spacing: normal; text-align: justify; text-transform: none;">Local artisan workshops · galleries · seasonal craft markets · antique fairs and flea markets</span></h4>
+        <h4 class="label-pink" style="transform: translate(63px, -670px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -176px; --mscale: 1; margin-left: 0px; margin-right: auto; text-align: left; max-width: 400px;" data-mid="12">Art &amp; crafts<br><span style="font-weight: 400; letter-spacing: normal; text-align: justify; text-transform: none;">Local artisan workshops · galleries · seasonal craft markets · antique fairs and flea markets</span></h4>
         
       </div>
       <div>
@@ -969,7 +972,7 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
         
       </div>
       <div>
-        <h4 class="label-pink" style="transform: translate(60px, -659px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -192px; --mscale: 1; margin-left: 0px; margin-right: auto; text-align: left; max-width: 400px;" data-mid="14">Food &amp; wine<br><span style="font-weight: 400; letter-spacing: normal; text-align: justify; text-transform: none;">Local vineyards and wine tastings · restaurants · village cafés · markets and local producers<br></span></h4>
+        <h4 class="label-pink" style="transform: translate(60px, -671px) scale(1); color: rgb(0, 0, 0); --mx: 0px; --my: -192px; --mscale: 1; margin-left: 0px; margin-right: auto; text-align: left; max-width: 400px;" data-mid="14">Food &amp; wine<br><span style="font-weight: 400; letter-spacing: normal; text-align: justify; text-transform: none;">Local vineyards and wine tastings · restaurants · village cafés · markets and local producers<br></span></h4>
         
       </div>
     </div>
@@ -987,7 +990,7 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
   <p class="footer-brand">ARTventureLand</p>
   <p class="footer-name" style="transform: translate(0px, 0px) scale(1); color: rgb(255, 255, 255);">Ariane Mariane</p>
   <p class="footer-address" style="transform: translate(0px, 0px) scale(1); color: rgb(255, 255, 255);">15, rue Nationale · 72340 Loir en Vallée</p>
-  <div class="footer-lang" role="navigation" aria-label="Langue / Language / Sprache"><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/ARTLAND.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/EN/ARTLAND.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/DE/ARTLAND.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div>
+  <div class="footer-lang" role="navigation" aria-label="Langue / Language / Sprache"><a href="../ARTLAND.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="ARTLAND.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="../DE/ARTLAND.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div>
   <nav class="footer-links">
     <a href="informations-legales.html#mentions-legales">Legal notice</a>
     <a href="informations-legales.html#confidentialite">Privacy policy</a>
@@ -1186,4 +1189,4 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
     <a href="../blog/blog.html">Blog</a>
     <a href="apropos.html">About</a>
     <a href="contact.html">Contact</a>
-  </nav><div class="nav-lang" role="navigation" aria-label="Langue / Language / Sprache"><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/ARTLAND.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/EN/ARTLAND.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="/C:/Users/clair/Desktop/Oracle%20Cr%C3%A9ations/Site%20Ariane%20S/artventurelab-site/DE/ARTLAND.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div><a class="nav-call" href="tel:+33687810895"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"></path></svg><span>+33 (0)6 87 81 08 95</span></a></div></body></html>
+  </nav><div class="nav-lang" role="navigation" aria-label="Langue / Language / Sprache"><a href="../ARTLAND.html" lang="fr" hreflang="fr" title="Français" data-lang="fr">FR</a><a href="ARTLAND.html" lang="en" hreflang="en" title="English" data-lang="en" class="active" aria-current="true">EN</a><a href="../DE/ARTLAND.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div><a class="nav-call" href="tel:+33687810895"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"></path></svg><span>+33 (0)6 87 81 08 95</span></a></div></body></html>
