@@ -12,6 +12,8 @@
     --ink-soft:#78787A;
     --cream:#FFFFFF;
     --card-paper:#F1F0EE;
+    --font-body:'Raleway', sans-serif;
+    --font-palatino:Palatino, 'Palatino Linotype', 'Palatino LT STD', 'Book Antiqua', 'URW Palladio L', P052, serif;
   }
 
   *{box-sizing:border-box;}
@@ -20,7 +22,7 @@
     margin:0;
     background:var(--cream);
     color:var(--ink);
-    font-family:'Nunito Sans', sans-serif;
+    font-family:var(--font-body);
     font-size:17px;
     line-height:1.7;
     overflow-x:hidden;
@@ -29,9 +31,9 @@
 
   img{ max-width:100%; display:block; }
 
-  .serif{ font-family:'Playfair Display', serif; font-weight:600; color:var(--pink); margin:0 0 .3em; }
-  .label{ font-family:'Baloo 2', sans-serif; font-weight:700; color:var(--ink); }
-  .label-pink{ font-family:'Baloo 2', sans-serif; font-weight:700; color:var(--pink); }
+  .serif{ font-family:var(--font-palatino); font-weight:700; color:var(--pink); margin:0 0 .3em; }
+  .label{ font-family:var(--font-body); font-weight:700; color:var(--ink); }
+  .label-pink{ font-family:var(--font-body); font-weight:700; color:var(--pink); }
 
   p{ margin:0 0 1em; color:var(--ink-soft); }
 
@@ -41,7 +43,7 @@
     display:inline-block;
     background:var(--pink);
     color:#fff;
-    font-family:'Baloo 2', sans-serif;
+    font-family:var(--font-body);
     font-weight:700;
     font-size:.9rem;
     text-decoration:none;
@@ -144,7 +146,7 @@
   }
   .page-header h1{ font-size:clamp(2.1rem, calc(5 * var(--vw)), 3rem); margin-bottom:.25em; }
   .page-header p{
-    font-family:'Baloo 2', sans-serif;
+    font-family:var(--font-body);
     font-weight:600;
     color:var(--ink-soft);
     font-size:1rem;
@@ -174,7 +176,7 @@
     margin-bottom:16px;
   }
   .post-category{
-    font-family:'Baloo 2', sans-serif;
+    font-family:var(--font-body);
     font-weight:700;
     font-size:.72rem;
     letter-spacing:.06em;
@@ -193,7 +195,7 @@
     align-items:center;
     justify-content:space-between;
     margin-top:auto;
-    font-family:'Baloo 2', sans-serif;
+    font-family:var(--font-body);
     font-size:.82rem;
   }
   .post-meta .date{ color:var(--ink-soft); }
@@ -208,7 +210,7 @@
   .pagination{
     display:flex; justify-content:center; align-items:center; gap:24px;
     padding:50px 0 90px;
-    font-family:'Baloo 2', sans-serif;
+    font-family:var(--font-body);
     font-weight:600;
     font-size:.92rem;
   }
@@ -228,7 +230,7 @@
     display:flex; justify-content:center; gap:12px; flex-wrap:wrap;
   }
   .newsletter input[type="email"]{
-    font-family:'Nunito Sans', sans-serif;
+    font-family:var(--font-body);
     font-size:.95rem;
     padding:.7em 1.2em;
     border-radius:999px;
@@ -248,19 +250,12 @@
     padding:52px 24px 40px;
   }
   footer p{ color:#fff; }
-  footer .footer-brand{
-    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:1.25rem;
-    letter-spacing:.03em; margin-bottom:.2em;
-  }
-  footer .footer-name{
-    font-family:'Baloo 2', sans-serif; font-weight:600; font-size:.95rem;
-    margin-bottom:1em; opacity:.95;
-  }
-  footer .footer-address{ font-size:.9rem; opacity:.85; margin-bottom:1.8em; }
+  footer .footer-brand{ font-family:var(--font-body); font-weight:700; font-size:1.25rem; letter-spacing:.03em; margin-bottom:.2em; text-align:center; color:#fff; }
+  footer .footer-name{ font-family:var(--font-body); font-weight:600; font-size:.95rem; margin-bottom:1em; opacity:.95; text-align:center; color:#fff; }
+  footer .footer-address{ font-size:.9rem; opacity:.85; margin-bottom:.2em; text-align:center; color:#fff; }
   footer .footer-links{
-    display:flex; justify-content:center; gap:26px; flex-wrap:wrap;
-    font-family:'Baloo 2', sans-serif; font-weight:600; font-size:.8rem;
-    letter-spacing:.05em; text-transform:uppercase;
+    display:flex; justify-content:center; gap:26px; flex-wrap:wrap; margin-top:1.6em;
+    font-family:var(--font-body); font-weight:600; font-size:.8rem; letter-spacing:.05em; text-transform:uppercase;
     border-top:1px solid rgba(255,255,255,.35); padding-top:22px;
   }
   footer .footer-links a{ color:#fff; text-decoration:none; opacity:.9; }
@@ -522,60 +517,15 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
 <div class="container">
   <div class="blog-grid">
 
-    <article class="post-card">
-      <img src="images/photo-laptop.jpg" alt="Ariane Mariane en séance individuelle en ligne">
-      <p class="post-category">En ligne</p>
-      <h3 class="serif">Créer depuis chez soi : réussir sa première séance Art &amp; Gestalt en ligne</h3>
-      <p>Quelques repères simples pour s'installer, se sentir en confiance et profiter pleinement d'un accompagnement à distance.</p>
-      <div class="post-meta">
-        <span class="date">12 mars 2026</span>
-        <a href="#" class="read-more">Lire l'article →</a>
-      </div>
-    </article>
+    
 
-    <article class="post-card">
-      <img src="images/photo-atelier.jpg" alt="Retraite créative à ARTventure Land">
-      <p class="post-category">Retraites</p>
-      <h3 class="serif">Dans les coulisses d'une retraite à ARTventureLand</h3>
-      <p>Une journée type au cœur de la vallée du Loir : matières, silence, création collective et retour à soi.</p>
-      <div class="post-meta">
-        <span class="date">28 février 2026</span>
-        <a href="#" class="read-more">Lire l'article →</a>
-      </div>
-    </article>
+    
 
-    <article class="post-card">
-      <img src="images/toile-femme.jpg" alt="Œuvre textile brodée d'Ariane Mariane">
-      <p class="post-category">Processus créatif</p>
-      <h3 class="serif">Le fil et l'aiguille comme langage de l'inconscient</h3>
-      <p>Pourquoi la broderie, plus que tout autre médium, m'aide à faire émerger ce qui ne se dit pas encore avec des mots.</p>
-      <div class="post-meta">
-        <span class="date">15 février 2026</span>
-        <a href="#" class="read-more">Lire l'article →</a>
-      </div>
-    </article>
+    
 
-    <article class="post-card">
-      <img src="images/toile-large.webp" alt="Détail d'une œuvre textile brodée">
-      <p class="post-category">Réflexion</p>
-      <h3 class="serif">Ce que la broderie m'a appris sur la présence</h3>
-      <p>Ralentir, point après point : comment un geste répétitif rejoint les principes fondamentaux de la Gestalt-thérapie.</p>
-      <div class="post-meta">
-        <span class="date">30 janvier 2026</span>
-        <a href="#" class="read-more">Lire l'article →</a>
-      </div>
-    </article>
+    
 
-    <article class="post-card">
-      <img src="images/illustration-bobine.webp" alt="Illustration d'une bobine de fil, Art et Gestalt">
-      <p class="post-category">Fondamentaux</p>
-      <h3 class="serif">Qu'est-ce que l'Art &amp; Gestalt, concrètement ?</h3>
-      <p>Un éclairage simple sur cette approche qui combine création intuitive et attention à ce qui se vit ici et maintenant.</p>
-      <div class="post-meta">
-        <span class="date">18 janvier 2026</span>
-        <a href="#" class="read-more">Lire l'article →</a>
-      </div>
-    </article>
+    
 
     <article class="post-card">
       <img src="images/photo-video-call.jpg" alt="Séance de groupe en ligne de l'ARTventurelab">
@@ -613,9 +563,10 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
 </div>
 
 <footer>
-  <p class="footer-brand" style="">Blog</p>
-  <p class="footer-name" style="">Ariane Mariane</p>
-  <p class="footer-address">15&nbsp;-&nbsp;17, Rue Nationale · 72340 Ruillé sur Loir</p>
+  <p class="footer-brand">Art &amp; Gestalt</p>
+  <p class="footer-name">Ariane Mariane</p>
+  <p class="footer-address">15, rue Nationale</p>
+  <p class="footer-address">72340 Loir en Vallée</p>
   <div class="footer-lang" role="navigation" aria-label="Langue / Language / Sprache"><a href="blog.html" lang="fr" hreflang="fr" title="Français" class="active" aria-current="true">FR</a><a href="../EN/index.html" lang="en" hreflang="en" title="English" data-lang="en">EN</a><a href="../DE/index.html" lang="de" hreflang="de" title="Deutsch" data-lang="de">DE</a></div>
   <nav class="footer-links">
     <a href="../informations-legales.html#mentions-legales">Mentions légales</a>
