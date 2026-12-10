@@ -229,6 +229,8 @@
   .newsletter form{
     display:flex; justify-content:center; gap:12px; flex-wrap:wrap;
   }
+  .newsletter .newsletter-alt{ font-size:.85rem; margin:1em auto 0; }
+  .newsletter .newsletter-alt a{ color:var(--pink); }
   .newsletter input[type="email"]{
     font-family:var(--font-body);
     font-size:.95rem;
@@ -552,10 +554,8 @@ html.ps.ps-zoom{ overflow-x:auto !important; }
 <div class="newsletter">
   <h2 class="serif">Envie de ne rien manquer ?</h2>
   <p>Recevez les nouveaux articles et les prochaines dates de retraites directement par e-mail.</p>
-  <form>
-    <input type="email" placeholder="Votre adresse e-mail" required="">
-    <button type="submit" class="btn">S'abonner</button>
-  </form>
+  <a class="btn" href="mailto:hello@arianemariane.fr?subject=Inscription%20aux%20nouvelles%20du%20blog&amp;body=Bonjour%20Ariane%2C%0D%0A%0D%0AJe%20souhaite%20recevoir%20les%20nouveaux%20articles%20du%20blog%20et%20les%20prochaines%20dates%20de%20retraites.%0D%0A%0D%0AMerci%20%21%0D%0A">S'abonner par e-mail</a>
+  <p class="newsletter-alt">ou écrivez à <a href="mailto:hello@arianemariane.fr?subject=Inscription%20aux%20nouvelles%20du%20blog">hello@arianemariane.fr</a></p>
 </div>
 
 <div class="footer-banner-wrap">
