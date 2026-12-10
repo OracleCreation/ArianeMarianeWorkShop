@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="" style=""><head>
+<html lang="fr" class="ps" style="--ps: 0.9883;"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>À propos — Ariane Mariane | Art &amp; Gestalt</title>
@@ -100,7 +100,7 @@
     position:fixed; left:50%; bottom:28px; transform:translateX(-50%); z-index:9990;
     background:#2B2523; color:#fff; font:600 .9rem/1.4 'Raleway',sans-serif;
     padding:12px 22px; border-radius:999px; box-shadow:0 8px 26px rgba(0,0,0,.25);
-    opacity:0; pointer-events:none; transition:opacity .25s ease; max-width:calc(100vw - 32px); text-align:center;
+    opacity:0; pointer-events:none; transition:opacity .25s ease; max-width:calc(calc(100 * var(--vw)) - 32px); text-align:center;
   }
   .lang-toast.show{ opacity:1; }
   @media (max-width:1020px){
@@ -112,11 +112,11 @@
     .topbar nav{ order:4; flex:1 0 100%; justify-content:space-between; gap:10px; margin-left:0; padding-bottom:2px; }
     .topbar nav a{ font-size:.8rem; }
   }
-  @media (max-width:500px){
+  @media (max-width:600px){
     .topbar .phone .ph-full{ display:none; }
     .topbar .phone .ph-short{ display:inline; }
   }
-  @media (max-width:420px){
+  @media (max-width:600px){
     .topbar{ padding:8px 14px; gap:8px 8px; }
     .topbar .brand img{ height:42px; }
     .topbar .lang-switch{ font-size:.74rem; }
@@ -126,15 +126,6 @@
     .topbar nav{ gap:6px; }
     .topbar nav a{ font-size:.72rem; }
   }
-  @media (max-width:340px){
-    .topbar{ padding:8px 10px; gap:8px 6px; }
-    .topbar .brand img{ height:36px; }
-    .topbar .lang-switch a{ padding:3px 5px; }
-    .topbar .phone{ font-size:.72rem; padding:5px 8px; }
-    .topbar .phone svg{ display:none; }
-    .topbar nav a{ font-size:.7rem; }
-  }
-
   .bubble{ position:absolute; pointer-events:none; user-select:none; z-index:0; }
 
   /* ============ À PROPOS ============ */
@@ -150,7 +141,7 @@
   }
   .ap-hero h1{
     font-family:var(--font-palatino); font-weight:700; color:var(--navy);
-    font-size:clamp(2.2rem,5vw,3.3rem); line-height:1.1; margin-bottom:.35em;
+    font-size:clamp(2.2rem,calc(5 * var(--vw)),3.3rem); line-height:1.1; margin-bottom:.35em;
   }
   .ap-hero .ap-sub{ font-weight:700; color:var(--ink); max-width:560px; margin:0 auto; text-align:center; }
 
@@ -177,7 +168,7 @@
   .ap-cta{ padding:34px 0 90px; text-align:center; position:relative; }
   .ap-cta .inner{ max-width:760px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
   .ap-cta .script{ display:block; font-size:2.6rem; line-height:1.1; margin-bottom:.2em; }
-  .ap-cta h2{ font-family:var(--font-palatino); font-weight:700; color:var(--navy); font-size:clamp(1.6rem,3.6vw,2.2rem); margin-bottom:.5em; }
+  .ap-cta h2{ font-family:var(--font-palatino); font-weight:700; color:var(--navy); font-size:clamp(1.6rem,calc(3.6 * var(--vw)),2.2rem); margin-bottom:.5em; }
   .ap-cta p{ text-align:center; }
   .ap-cta .actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:1.6em; }
   .btn.ghost{ background:transparent; color:var(--pink); box-shadow:inset 0 0 0 1.5px var(--pink); }
@@ -201,7 +192,7 @@
   footer .footer-links a:hover{ opacity:1; text-decoration:underline; }
 
   /* ============ RESPONSIVE ============ */
-  @media (max-width:900px){
+  @media (max-width:600px){
     .bubble{ display:none; }
     .ap-hero{ padding:34px 0 10px; }
     .ap-hero .portrait{ width:150px; height:150px; }
@@ -247,8 +238,8 @@
 .ap2-close p{ font-family:var(--font-body); font-weight:700; color:var(--navy); font-size:1.25rem; text-align:center; margin:0 0 .4em; }
 .ap2-banner{ position:relative; margin:0; line-height:0; }
 .ap2-banner img{ width:100%; height:auto; display:block; mix-blend-mode:multiply; }
-@media (min-width:901px){ html.ps .ap2-head h1{ font-size:2.2rem; } }
-@media (max-width:900px){
+@media (min-width:601px){ html.ps .ap2-head h1{ font-size:2.2rem; } }
+@media (max-width:600px){
   .ap2-hero{ min-height:0; padding:28px 24px 0; display:flex; flex-direction:column; align-items:center; }
   .ap2-portrait{ position:relative; left:auto; top:auto; width:270px; height:270px; margin:-26px auto -30px; }
   .ap2-head{ padding-top:0; margin-bottom:22px; }
@@ -265,9 +256,9 @@
 <style id="mobileCenterStyle">
 /* évite tout défilement horizontal causé par des éléments décalés/débordants */
 html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
-@media (max-width:900px){ html,body{ touch-action:pan-y pinch-zoom; } }
-/* ===== Mobile : centrage + confort tactile (≤ 900 px) ===== */
-@media (max-width:900px){
+@media (max-width:600px){ html,body{ touch-action:pan-y pinch-zoom; } }
+/* ===== Mobile : centrage + confort tactile (≤ 600 px) ===== */
+@media (max-width:600px){
   html{ -webkit-text-size-adjust:100%; }
   html.nav-open #editorToggleBtn{ display:none; }
   /* éléments décoratifs ajoutés à la volée (positionnés en absolu sur la page) */
@@ -288,9 +279,9 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
 }
 </style>
 <style id="mobileNavStyle">
-/* ===== Menu mobile (burger) : ≤ 900 px ===== */
+/* ===== Menu mobile (burger) : ≤ 600 px ===== */
 .nav-toggle, .nav-panel{ display:none; }
-@media (max-width:900px){
+@media (max-width:600px){
   .site-header{ position:sticky; top:0; }
   .topbar{ flex-wrap:nowrap; padding:6px 16px; gap:10px; align-items:center; }
   .topbar .brand{ order:1; margin-right:auto; }
@@ -350,7 +341,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
    Sur toute largeur supérieure à 900 px, le navigateur affiche exactement cette même composition,
    agrandie ou réduite dans la même proportion (voir le script #scaleScript).
    Ce bloc est additif : il ne modifie aucune règle existante et n'agit pas à 900 px et moins. */
-@media (min-width:901px){
+@media (min-width:601px){
   html{ overflow-y:scroll; }                       /* barre de défilement toujours réservée : largeur stable */
   html.ps body{ zoom:var(--ps,1); }
   /* tailles fixées à leur valeur de la largeur de référence (au lieu de clamp() fonction de vw) */
@@ -358,7 +349,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
   html.ps .ap-cta h2{font-size:2.2rem}
 }
 /* entre 901 et 1020 px : on garde la composition de 1280 px (menu sur une ligne, cartes en 3 colonnes) */
-@media (min-width:901px) and (max-width:1020px){
+@media (min-width:601px) and (max-width:1020px){
   html.ps .topbar{ padding:10px 40px; gap:28px; flex-wrap:nowrap; }
   html.ps .topbar .brand img{ height:70px; }
   html.ps .topbar .brand, html.ps .topbar .lang-switch, html.ps .topbar .phone, html.ps .topbar nav{ order:0; }
@@ -374,53 +365,64 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
    Le zoom proportionnel est désactivé (script #scaleScript) et la page est posée à sa
    largeur de référence (1280 px), pour que ce qui est déplacé corresponde exactement
    à ce qui sera affiché ensuite. L'aperçu téléphone de l'éditeur n'est pas concerné. */
-@media (min-width:901px){
+@media (min-width:601px){
   html:not(.editor-mobile-view) body.edit-mode{ width:1280px; margin-left:auto; margin-right:auto; }
 }
 </style>
+<style id="echelleUnique">
+/* ===== ÉCHELLE UNIQUE (toutes les largeurs) =====
+   La page est TOUJOURS composée à une largeur fixe : 390 px (écrans de 600 px et moins) ou 1280 px (au-delà),
+   puis agrandie ou réduite en entier par le script #scaleScript. Les positions réglées dans l'éditeur
+   restent donc justes sur tous les écrans. Ne pas ajouter de réglage propre à une taille d'écran. */
+:root{ --vw:12.8px; }
+@media (max-width:600px){ :root{ --vw:3.9px; } }
+html.ps{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html.ps body{ text-rendering:geometricPrecision; font-kerning:normal; width:var(--ref); margin-left:auto; margin-right:auto; zoom:var(--ps,1); position:relative; }
+html.ps footer{ box-shadow:0 0 0 100vmax var(--pink); clip-path:inset(0 -100vmax); }
+html.ps.ps-zoom{ overflow-x:auto !important; }
+</style>
 <script id="scaleScript">
-/* Échelle proportionnelle (écrans > 900 px) : la page est composée pour 1280 px et agrandie/réduite
-   dans la même proportion selon la largeur de la fenêtre.
-   Zoom du navigateur (Ctrl +/-, pincement) : il change la largeur CSS ET le devicePixelRatio. On le repère
-   grâce au devicePixelRatio et on GARDE alors l'échelle précédente, sinon la page se recalcule et
-   annule le zoom (impossible de dézoomer). L'échelle est mémorisée pour rester stable d'une page à l'autre. */
+/* Échelle unique : la page est composée à 1280 px (écrans > 600 px) ou 390 px (téléphones),
+   puis agrandie ou réduite en entier pour remplir la fenêtre.
+   AUCUNE échelle n'est mémorisée d'une page à l'autre : chaque page recalcule la sienne au chargement
+   (c'est la mémoire qui faisait déborder la page ou changer sa taille d'une page à l'autre).
+   Zoom du navigateur (Ctrl +/-) PENDANT la visite d'une page : l'échelle de départ est conservée pour que le zoom agisse. */
 (function(){
-  var r = document.documentElement, REF = 1280, KEY = 'am_ps';
-  var ps = null, dpr0 = null;
+  var r = document.documentElement, mem = null;
+  try{ localStorage.removeItem('am_ps'); sessionStorage.removeItem('am_ps2'); }catch(e){}   /* anciennes mémoires */
   function dpr(){ return Math.round((window.devicePixelRatio || 1) * 1000) / 1000; }
-  try{
-    var s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if(s && s.ps > 0 && s.dpr > 0 && Math.abs(s.dpr - dpr()) > 0.001){ ps = s.ps; dpr0 = s.dpr; }
-  }catch(e){}
-  function editing(){
-    return (document.body && document.body.classList.contains('edit-mode'))
-        || r.classList.contains('editor-mobile-view');
-  }
+  function mobilePreview(){ return r.classList.contains('editor-mobile-view'); }
+  function editing(){ return !!(document.body && document.body.classList.contains('edit-mode')); }
   function f(){
-    if (window.innerWidth > 900 && !editing()){
-      var d = dpr();
-      if(ps === null || Math.abs(d - dpr0) < 0.001){
-        /* vraie largeur de fenêtre (ou 100 % de zoom) : on recalcule */
-        ps = r.clientWidth / REF; dpr0 = d;
-        try{ localStorage.setItem(KEY, JSON.stringify({ps:ps, dpr:d})); }catch(e){}
-      }
-      /* sinon : zoom du navigateur, on conserve ps pour que la page rapetisse/grandisse vraiment */
-      r.style.setProperty('--ps', ps.toFixed(4));
-      r.classList.add('ps');
-    } else {
-      r.classList.remove('ps'); r.style.removeProperty('--ps');
+    if(mobilePreview()){   /* aperçu téléphone de l'éditeur : la page est déjà posée en 390 px */
+      r.classList.remove('ps','ps-zoom'); r.style.removeProperty('--ps'); r.style.removeProperty('--ref'); return;
     }
+    var phone = window.innerWidth <= 600, ref = phone ? 390 : 1280, w = r.clientWidth;
+    if(!w) return;
+    var ps = w / ref;
+    if(editing()){ ps = 1; }   /* mode édition : échelle 1, pour que l'élément suive exactement la souris */
+    else if(!phone){
+      /* même fenêtre mais densité de pixels différente = zoom du navigateur : on garde l'échelle de départ */
+      if(mem && Math.abs(mem.dpr - dpr()) > 0.001 && Math.abs(mem.ow - window.outerWidth) <= 2){ ps = mem.ps; }
+      else { mem = {ps:ps, dpr:dpr(), ow:window.outerWidth}; }
+    }
+    r.style.setProperty('--ref', ref + 'px');
+    r.style.setProperty('--ps', ps.toFixed(5));
+    r.classList.add('ps');
+    r.classList.toggle('ps-zoom', ps * ref > w + 2);
   }
+  var etat = '';
+  function suivreEditeur(){ var e = (editing()?'1':'0') + (mobilePreview()?'1':'0'); if(e !== etat){ etat = e; f(); } }
+  document.addEventListener('DOMContentLoaded', function(){
+    if(!window.MutationObserver) return;
+    var o = new MutationObserver(suivreEditeur);
+    o.observe(r, {attributes:true, attributeFilter:['class']});
+    o.observe(document.body, {attributes:true, attributeFilter:['class']});
+    suivreEditeur();
+  });
   f();
   window.addEventListener('resize', f);
-  window.addEventListener('DOMContentLoaded', function(){
-    f();
-    /* entrer ou sortir du mode édition remet ou enlève le zoom */
-    if (window.MutationObserver && document.body){
-      new MutationObserver(function(){ setTimeout(f, 0); })
-        .observe(document.body, {attributes:true, attributeFilter:['class']});
-    }
-  });
+  document.addEventListener('DOMContentLoaded', f);
   window.addEventListener('load', f);
 })();
 </script>
@@ -440,7 +442,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
   background:#fff; box-shadow:0 8px 26px rgba(60,30,50,.16); border:1px solid rgba(239,40,149,.14);
   font-size:.86rem; font-weight:600;
 }
-@media (max-width:900px){
+@media (max-width:600px){
   .nav-panel nav .nav-item{ display:block; width:100%; }
   .nav-panel nav .nav-item > a{ border-bottom:0; }
   .nav-panel nav .nav-sub{ position:static; opacity:1; visibility:visible; transform:none; padding:0; }
@@ -461,7 +463,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
 <style id="scriptCommeH1">
 /* Les phrases autrefois en script sont des titres H1 : même police et même taille que les H1 */
 .script, .ap-title{ font-family:var(--font-palatino) !important; font-size:3.3rem; line-height:1.12 !important; }
-@media (max-width:900px){ .script, .ap-title{ font-size:2.2rem; } }
+@media (max-width:600px){ .script, .ap-title{ font-size:2.2rem; } }
 </style>
 </head>
 <body class="" style="">
@@ -485,36 +487,36 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
   <section class="ap2-hero">
     <div class="ap2-portrait"><img src="images/photo-apropos.png" alt="Portrait d'Ariane Mariane, souriante, drapée dans une pièce en feutre colorée" class="" style="transform: translate(0px, -32px) scale(0.9); --mx: 0px; --my: 48px; --mscale: 1;"></div>
     <div class="ap2-head">
-      <h1 class="" style="transform: translate(0px, 0px) scale(1); --mx: 0px; --my: -208px; --mscale: 1;">À propos</h1>
-      <p class="ap2-sub" style="transform: translate(0px, 0px) scale(1); --mx: 0px; --my: 8px; --mscale: 1;">Ariane Mariane,<br>Artiste &amp; praticienne en Gestalt-thérapie</p>
+      <h1 class="" style="transform: translate(0px, 0px) scale(1); --mx: 0px; --my: -208px; --mscale: 1; text-align: center;">À propos</h1>
+      <p class="ap2-sub" style="transform: translate(0px, 0px) scale(1); --mx: 0px; --my: 8px; --mscale: 1; text-align: center;">Ariane Mariane,<br>Artiste &amp; praticienne en Gestalt-thérapie</p>
     </div>
   </section>
 
   <section class="ap2-col">
-    <p class="ap2-intro">Née en Allemagne et vivant en France depuis plus de 30 ans, je me sens nourrie par les rencontres entre les cultures, les langues et les univers. Curieuse de nature, j'aime explorer, expérimenter et découvrir de nouvelles façons de voir le monde. Je vous accueille et vous accompagne en allemand, français et anglais.</p>
+    <p class="ap2-intro" style="text-align: left; transform: translate(0px, 0px) scale(1); margin-left: 0px; margin-right: auto;">Née en Allemagne et vivant en France depuis plus de 30 ans, je me sens nourrie par les rencontres entre les cultures, les langues et les univers. Curieuse de nature, j'aime explorer, expérimenter et découvrir de nouvelles façons de voir le monde. Je vous accueille et vous accompagne en allemand, français et anglais.</p>
 
-    <h2>Mon parcours</h2>
-    <p><strong>Mon parcours est celui d’une recherche, à la fois artistique et personnelle, autour de la créativité, de la rencontre avec soi et de notre capacité à transformer nos vies.</strong><br>Après des études d’architecture et une expérience dans le design textile, j’ai découvert en 2004 le feutrage, technique ancestrale de transformation de la laine brute en étoffe. Fascinée, je me suis tournée vers la création artisanale. Peu à peu, d’autres matières et pratiques sont venues enrichir mon travail et m’ont permis de développer progressivement mon propre langage artistique.</p>
-    <p><strong>La créativité m’a offert un espace pour me retrouver, questionner ma place et renouer avec la joie de créer et de vivre qui, j’en suis convaincue, nous habite tou.s.tes naturellement.</strong></p>
-    <p>C'est cette curiosité de l’enfant qui m’habite en tant qu’artiste. Lorsque je dialogue avec la matière, ce n’est pas uniquement elle qui se transforme sous mes mains. Nourries par l'expérience, mes perceptions et mes idées se transforment et avec elles, moi aussi.</p>
-    <p><strong>Pour moi, le travail artistique est avant tout une rencontre avec soi.</strong></p>
-    <p>À mesure que j’ai trouvé mon langage artistique et ma propre expression, j’ai développé une nouvelle sensibilité à ce que j’aime, ce que j’ai envie de faire et de vivre. Je comprenais mieux qui j’étais et cela me permettait d’adapter ma vie pour qu’elle soit plus ajustée. Au moins juste à un certain degré. À un moment donné, lorsque je m’apprêtais à suivre un chemin hors des sentiers battus, hors de ce que d’autres avaient imaginé pour moi, j’ai ressenti le besoin d’être accompagnée pour concrétiser les changements qui s’amorçaient en moi. C’est à ce moment-là que j’ai rencontré la Gestalt. D’abord à travers ma propre thérapie, puis par des formations. Cette rencontre a donné une nouvelle dimension à ma vie, mais aussi à mon travail.</p>
-    <p><strong>J’assume aujourd’hui autrement ma façon de vivre et de créer, et mon travail artistique est devenu encore plus libre et plus authentique.</strong></p>
+    <h2 class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Mon parcours</h2>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>Mon parcours est celui d’une recherche, à la fois artistique et personnelle, autour de la créativité, de la rencontre avec soi et de notre capacité à transformer nos vies.</strong><br>Après des études d’architecture et une expérience dans le design textile, j’ai découvert en 2004 le feutrage, technique ancestrale de transformation de la laine brute en étoffe. Fascinée, je me suis tournée vers la création artisanale. Peu à peu, d’autres matières et pratiques sont venues enrichir mon travail et m’ont permis de développer progressivement mon propre langage artistique.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>La créativité m’a offert un espace pour me retrouver, questionner ma place et renouer avec la joie de créer et de vivre qui, j’en suis convaincue, nous habite tou.s.tes naturellement.</strong></p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">C'est cette curiosité de l’enfant qui m’habite en tant qu’artiste. Lorsque je dialogue avec la matière, ce n’est pas uniquement elle qui se transforme sous mes mains. Nourries par l'expérience, mes perceptions et mes idées se transforment et avec elles, moi aussi.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>Pour moi, le travail artistique est avant tout une rencontre avec soi.</strong></p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">À mesure que j’ai trouvé mon langage artistique et ma propre expression, j’ai développé une nouvelle sensibilité à ce que j’aime, ce que j’ai envie de faire et de vivre. Je comprenais mieux qui j’étais et cela me permettait d’adapter ma vie pour qu’elle soit plus ajustée. Au moins juste à un certain degré. À un moment donné, lorsque je m’apprêtais à suivre un chemin hors des sentiers battus, hors de ce que d’autres avaient imaginé pour moi, j’ai ressenti le besoin d’être accompagnée pour concrétiser les changements qui s’amorçaient en moi. C’est à ce moment-là que j’ai rencontré la Gestalt. D’abord à travers ma propre thérapie, puis par des formations. Cette rencontre a donné une nouvelle dimension à ma vie, mais aussi à mon travail.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>J’assume aujourd’hui autrement ma façon de vivre et de créer, et mon travail artistique est devenu encore plus libre et plus authentique.</strong></p>
 
-    <h2 class="ap2-mixed">ARTventureLand &amp; ARTventureLab</h2>
-    <p>Toutes ces approches ont naturellement influencé ma manière d’accompagner mes client·e·s lors des stages et ateliers que j’anime depuis 2010. Au fil du temps, ma pratique, initialement orientée vers le DIY et la transmission de techniques artisanales, a évolué vers des expériences d’art intuitif, puis vers des stages consacrés au développement de la créativité au sens large.</p>
-    <p>Avec la naissance d’<strong>ARTventureLand</strong> et d’<strong>ARTventureLab</strong>, je donne forme à une approche qui s’est construite au fil de mes expériences entre ART &amp; Gestalt. À travers ces deux espaces, je réalise une idée qui m’habite depuis des décennies : créer des terrains de jeu pour l’exploration créative des adultes.</p>
-    <p>Ces deux espaces – l’un en présentiel, dans mon atelier situé dans la vallée du Loir, l’autre en visio – invitent à ouvrir le champ des possibles, jusqu'à celui de devenir créateur ou créatrice de sa propre vie.</p>
+    <h2 class="ap2-mixed" style="text-align: left; transform: translate(0px, 0px) scale(1);">ARTventureLand &amp; ARTventureLab</h2>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Toutes ces approches ont naturellement influencé ma manière d’accompagner mes client·e·s lors des stages et ateliers que j’anime depuis 2010. Au fil du temps, ma pratique, initialement orientée vers le DIY et la transmission de techniques artisanales, a évolué vers des expériences d’art intuitif, puis vers des stages consacrés au développement de la créativité au sens large.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Avec la naissance d’<strong>ARTventureLand</strong> et d’<strong>ARTventureLab</strong>, je donne forme à une approche qui s’est construite au fil de mes expériences entre ART &amp; Gestalt. À travers ces deux espaces, je réalise une idée qui m’habite depuis des décennies : créer des terrains de jeu pour l’exploration créative des adultes.</p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Ces deux espaces – l’un en présentiel, dans mon atelier situé dans la vallée du Loir, l’autre en visio – invitent à ouvrir le champ des possibles, jusqu'à celui de devenir créateur ou créatrice de sa propre vie.</p>
 
-    <h2>Mon approche artistique</h2>
-    <p><strong>Ma pratique artistique s’est toujours nourrie d’une question : « Qu’est-ce qui se passe si… ? » Cette question trouve aujourd’hui un écho dans une proposition issue de mon approche Gestalt : « Imaginons que c’était possible… ».</strong></p>
-    <p>La curiosité spontanée me met en mouvement et me guide vers le choix des matières et des techniques. Sans idée précise, je m’ouvre pour donner forme à ce qui cherche à émerger. L’œuvre finale m’importe moins que le processus, car si je recommence chaque jour avec joie, c’est parce que l’acte de créer me fait vibrer et me sentir vivante.</p>
+    <h2 class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Mon approche artistique</h2>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);"><strong>Ma pratique artistique s’est toujours nourrie d’une question : « Qu’est-ce qui se passe si… ? » Cette question trouve aujourd’hui un écho dans une proposition issue de mon approche Gestalt : « Imaginons que c’était possible… ».</strong></p>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">La curiosité spontanée me met en mouvement et me guide vers le choix des matières et des techniques. Sans idée précise, je m’ouvre pour donner forme à ce qui cherche à émerger. L’œuvre finale m’importe moins que le processus, car si je recommence chaque jour avec joie, c’est parce que l’acte de créer me fait vibrer et me sentir vivante.</p>
 
-    <h2>Créer · Traverser · Transformer</h2>
-    <p>C'est le fil conducteur de mon parcours et de ma démarche Art &amp; Gestalt : laisser l’art et la créativité enrichir notre relation à nous-mêmes, aux autres et au monde, tout en restant ouverte à ce qui veut émerger.</p>
+    <h2 class="" style="text-align: left; transform: translate(0px, 0px) scale(1);">Créer · Traverser · Transformer</h2>
+    <p class="" style="text-align: left; transform: translate(0px, 0px) scale(1); margin-left: 0px; margin-right: auto;">C'est le fil conducteur de mon parcours et de ma démarche Art &amp; Gestalt : laisser l’art et la créativité enrichir notre relation à nous-mêmes, aux autres et au monde, tout en restant ouverte à ce qui veut émerger.</p>
   </section>
 
-  <div class="ap2-close"><p>Tout est art de transformation</p></div>
+  <div class="ap2-close"><p class="" style="text-align: center; transform: translate(0px, 0px) scale(1);">Tout est art de transformation</p></div>
   <div class="ap2-banner"><img src="images/footer-apropos.png" alt="Ariane Mariane en six poses, drapée dans une grande pièce en feutre colorée, devant un mur de pierre"></div>
 </main>
 
@@ -604,7 +606,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
     panel.querySelector('.nav-close').addEventListener('click', function(){ close(true); });
     panel.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a'); if(a && !a.hasAttribute('data-lang')) close(false); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && document.documentElement.classList.contains('nav-open')) close(true); });
-    window.addEventListener('resize', function(){ if(window.innerWidth > 900) close(false); });
+    window.addEventListener('resize', function(){ if(window.innerWidth > 600) close(false); });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
