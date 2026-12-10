@@ -100,7 +100,7 @@
     position:fixed; left:50%; bottom:28px; transform:translateX(-50%); z-index:9990;
     background:#2B2523; color:#fff; font:600 .9rem/1.4 'Raleway',sans-serif;
     padding:12px 22px; border-radius:999px; box-shadow:0 8px 26px rgba(0,0,0,.25);
-    opacity:0; pointer-events:none; transition:opacity .25s ease; max-width:calc(100vw - 32px); text-align:center;
+    opacity:0; pointer-events:none; transition:opacity .25s ease; max-width:calc(calc(100 * var(--vw)) - 32px); text-align:center;
   }
   .lang-toast.show{ opacity:1; }
   @media (max-width:1020px){
@@ -112,11 +112,11 @@
     .topbar nav{ order:4; flex:1 0 100%; justify-content:space-between; gap:10px; margin-left:0; padding-bottom:2px; }
     .topbar nav a{ font-size:.8rem; }
   }
-  @media (max-width:500px){
+  @media (max-width:600px){
     .topbar .phone .ph-full{ display:none; }
     .topbar .phone .ph-short{ display:inline; }
   }
-  @media (max-width:420px){
+  @media (max-width:600px){
     .topbar{ padding:8px 14px; gap:8px 8px; }
     .topbar .brand img{ height:42px; }
     .topbar .lang-switch{ font-size:.74rem; }
@@ -126,15 +126,6 @@
     .topbar nav{ gap:6px; }
     .topbar nav a{ font-size:.72rem; }
   }
-  @media (max-width:340px){
-    .topbar{ padding:8px 10px; gap:8px 6px; }
-    .topbar .brand img{ height:36px; }
-    .topbar .lang-switch a{ padding:3px 5px; }
-    .topbar .phone{ font-size:.72rem; padding:5px 8px; }
-    .topbar .phone svg{ display:none; }
-    .topbar nav a{ font-size:.7rem; }
-  }
-
   .bubble{ position:absolute; pointer-events:none; user-select:none; z-index:0; }
 
   /* ============ STAGES PROGRAMMÉS ============ */
@@ -146,7 +137,7 @@
   }
   .st-hero h1{
     font-family:var(--font-palatino); font-weight:700; color:var(--navy);
-    font-size:clamp(2.2rem,5vw,3.3rem); line-height:1.1; margin-bottom:.25em;
+    font-size:clamp(2.2rem,calc(5 * var(--vw)),3.3rem); line-height:1.1; margin-bottom:.25em;
   }
   .st-hero .script{ display:block; font-size:2.6rem; line-height:1.1; margin-bottom:.5em; }
   .st-hero p.lead{ max-width:680px; margin:0 auto; text-align:center; font-weight:600; color:var(--ink); }
@@ -180,11 +171,11 @@
   /* Message affiché quand aucune carte de stage n'existe (apparaît automatiquement, disparaît dès qu'un stage est ajouté) */
   .st-empty{ display:none; max-width:640px; margin:0 auto; padding:10px 24px 30px; text-align:center; position:relative; z-index:1; }
   .st-grid:not(:has(.stage-card)) + .st-empty{ display:block; }
-  .st-empty .st-empty-title{ font-family:var(--font-palatino); font-weight:700; color:var(--navy); font-size:clamp(1.4rem,3.2vw,1.9rem); line-height:1.2; margin:0 0 .5em; text-align:center; }
+  .st-empty .st-empty-title{ font-family:var(--font-palatino); font-weight:700; color:var(--navy); font-size:clamp(1.4rem,calc(3.2 * var(--vw)),1.9rem); line-height:1.2; margin:0 0 .5em; text-align:center; }
   .st-empty p{ text-align:center; margin:0 0 1.2em; }
   .st-notify{ position:relative; padding:30px 0 90px; text-align:center; }
   .st-notify .inner{ max-width:720px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
-  .st-notify h2{ font-family:var(--font-palatino); font-weight:700; color:var(--navy); font-size:clamp(1.5rem,3.4vw,2.1rem); margin-bottom:.5em; }
+  .st-notify h2{ font-family:var(--font-palatino); font-weight:700; color:var(--navy); font-size:clamp(1.5rem,calc(3.4 * var(--vw)),2.1rem); margin-bottom:.5em; }
   .st-notify p{ text-align:center; }
   .st-notify .actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:1.5em; }
   .btn.ghost{ background:transparent; color:var(--pink); box-shadow:inset 0 0 0 1.5px var(--pink); }
@@ -248,7 +239,7 @@
   @media (max-width:1000px){
     .st-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
-  @media (max-width:900px){
+  @media (max-width:600px){
     .bubble{ display:none; }
     .st-hero{ padding:34px 24px 14px; }
     .st-hero .script{ font-size:2.1rem; }
@@ -267,9 +258,9 @@
 <style id="mobileCenterStyle">
 /* évite tout défilement horizontal causé par des éléments décalés/débordants */
 html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
-@media (max-width:900px){ html,body{ touch-action:pan-y pinch-zoom; } }
-/* ===== Mobile : centrage + confort tactile (≤ 900 px) ===== */
-@media (max-width:900px){
+@media (max-width:600px){ html,body{ touch-action:pan-y pinch-zoom; } }
+/* ===== Mobile : centrage + confort tactile (≤ 600 px) ===== */
+@media (max-width:600px){
   html{ -webkit-text-size-adjust:100%; }
   html.nav-open #editorToggleBtn{ display:none; }
   /* éléments décoratifs ajoutés à la volée (positionnés en absolu sur la page) */
@@ -290,9 +281,9 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
 }
 </style>
 <style id="mobileNavStyle">
-/* ===== Menu mobile (burger) : ≤ 900 px ===== */
+/* ===== Menu mobile (burger) : ≤ 600 px ===== */
 .nav-toggle, .nav-panel{ display:none; }
-@media (max-width:900px){
+@media (max-width:600px){
   .site-header{ position:sticky; top:0; }
   .topbar{ flex-wrap:nowrap; padding:6px 16px; gap:10px; align-items:center; }
   .topbar .brand{ order:1; margin-right:auto; }
@@ -352,7 +343,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
    Sur toute largeur supérieure à 900 px, le navigateur affiche exactement cette même composition,
    agrandie ou réduite dans la même proportion (voir le script #scaleScript).
    Ce bloc est additif : il ne modifie aucune règle existante et n'agit pas à 900 px et moins. */
-@media (min-width:901px){
+@media (min-width:601px){
   html{ overflow-y:scroll; }                       /* barre de défilement toujours réservée : largeur stable */
   html.ps body{ zoom:var(--ps,1); }
   /* tailles fixées à leur valeur de la largeur de référence (au lieu de clamp() fonction de vw) */
@@ -361,7 +352,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
   html.ps .st-notify h2{font-size:2.1rem}
 }
 /* entre 901 et 1020 px : on garde la composition de 1280 px (menu sur une ligne, cartes en 3 colonnes) */
-@media (min-width:901px) and (max-width:1020px){
+@media (min-width:601px) and (max-width:1020px){
   html.ps .topbar{ padding:10px 40px; gap:28px; flex-wrap:nowrap; }
   html.ps .topbar .brand img{ height:70px; }
   html.ps .topbar .brand, html.ps .topbar .lang-switch, html.ps .topbar .phone, html.ps .topbar nav{ order:0; }
@@ -378,53 +369,64 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
    Le zoom proportionnel est désactivé (script #scaleScript) et la page est posée à sa
    largeur de référence (1280 px), pour que ce qui est déplacé corresponde exactement
    à ce qui sera affiché ensuite. L'aperçu téléphone de l'éditeur n'est pas concerné. */
-@media (min-width:901px){
+@media (min-width:601px){
   html:not(.editor-mobile-view) body.edit-mode{ width:1280px; margin-left:auto; margin-right:auto; }
 }
 </style>
+<style id="echelleUnique">
+/* ===== ÉCHELLE UNIQUE (toutes les largeurs) =====
+   La page est TOUJOURS composée à une largeur fixe : 390 px (écrans de 600 px et moins) ou 1280 px (au-delà),
+   puis agrandie ou réduite en entier par le script #scaleScript. Les positions réglées dans l'éditeur
+   restent donc justes sur tous les écrans. Ne pas ajouter de réglage propre à une taille d'écran. */
+:root{ --vw:12.8px; }
+@media (max-width:600px){ :root{ --vw:3.9px; } }
+html.ps{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html.ps body{ text-rendering:geometricPrecision; font-kerning:normal; width:var(--ref); margin-left:auto; margin-right:auto; zoom:var(--ps,1); position:relative; }
+html.ps footer{ box-shadow:0 0 0 100vmax var(--pink); clip-path:inset(0 -100vmax); }
+html.ps.ps-zoom{ overflow-x:auto !important; }
+</style>
 <script id="scaleScript">
-/* Échelle proportionnelle (écrans > 900 px) : la page est composée pour 1280 px et agrandie/réduite
-   dans la même proportion selon la largeur de la fenêtre.
-   Zoom du navigateur (Ctrl +/-, pincement) : il change la largeur CSS ET le devicePixelRatio. On le repère
-   grâce au devicePixelRatio et on GARDE alors l'échelle précédente, sinon la page se recalcule et
-   annule le zoom (impossible de dézoomer). L'échelle est mémorisée pour rester stable d'une page à l'autre. */
+/* Échelle unique : la page est composée à 1280 px (écrans > 600 px) ou 390 px (téléphones),
+   puis agrandie ou réduite en entier pour remplir la fenêtre.
+   AUCUNE échelle n'est mémorisée d'une page à l'autre : chaque page recalcule la sienne au chargement
+   (c'est la mémoire qui faisait déborder la page ou changer sa taille d'une page à l'autre).
+   Zoom du navigateur (Ctrl +/-) PENDANT la visite d'une page : l'échelle de départ est conservée pour que le zoom agisse. */
 (function(){
-  var r = document.documentElement, REF = 1280, KEY = 'am_ps';
-  var ps = null, dpr0 = null;
+  var r = document.documentElement, mem = null;
+  try{ localStorage.removeItem('am_ps'); sessionStorage.removeItem('am_ps2'); }catch(e){}   /* anciennes mémoires */
   function dpr(){ return Math.round((window.devicePixelRatio || 1) * 1000) / 1000; }
-  try{
-    var s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if(s && s.ps > 0 && s.dpr > 0 && Math.abs(s.dpr - dpr()) > 0.001){ ps = s.ps; dpr0 = s.dpr; }
-  }catch(e){}
-  function editing(){
-    return (document.body && document.body.classList.contains('edit-mode'))
-        || r.classList.contains('editor-mobile-view');
-  }
+  function mobilePreview(){ return r.classList.contains('editor-mobile-view'); }
+  function editing(){ return !!(document.body && document.body.classList.contains('edit-mode')); }
   function f(){
-    if (window.innerWidth > 900 && !editing()){
-      var d = dpr();
-      if(ps === null || Math.abs(d - dpr0) < 0.001){
-        /* vraie largeur de fenêtre (ou 100 % de zoom) : on recalcule */
-        ps = r.clientWidth / REF; dpr0 = d;
-        try{ localStorage.setItem(KEY, JSON.stringify({ps:ps, dpr:d})); }catch(e){}
-      }
-      /* sinon : zoom du navigateur, on conserve ps pour que la page rapetisse/grandisse vraiment */
-      r.style.setProperty('--ps', ps.toFixed(4));
-      r.classList.add('ps');
-    } else {
-      r.classList.remove('ps'); r.style.removeProperty('--ps');
+    if(mobilePreview()){   /* aperçu téléphone de l'éditeur : la page est déjà posée en 390 px */
+      r.classList.remove('ps','ps-zoom'); r.style.removeProperty('--ps'); r.style.removeProperty('--ref'); return;
     }
+    var phone = window.innerWidth <= 600, ref = phone ? 390 : 1280, w = r.clientWidth;
+    if(!w) return;
+    var ps = w / ref;
+    if(editing()){ ps = 1; }   /* mode édition : échelle 1, pour que l'élément suive exactement la souris */
+    else if(!phone){
+      /* même fenêtre mais densité de pixels différente = zoom du navigateur : on garde l'échelle de départ */
+      if(mem && Math.abs(mem.dpr - dpr()) > 0.001 && Math.abs(mem.ow - window.outerWidth) <= 2){ ps = mem.ps; }
+      else { mem = {ps:ps, dpr:dpr(), ow:window.outerWidth}; }
+    }
+    r.style.setProperty('--ref', ref + 'px');
+    r.style.setProperty('--ps', ps.toFixed(5));
+    r.classList.add('ps');
+    r.classList.toggle('ps-zoom', ps * ref > w + 2);
   }
+  var etat = '';
+  function suivreEditeur(){ var e = (editing()?'1':'0') + (mobilePreview()?'1':'0'); if(e !== etat){ etat = e; f(); } }
+  document.addEventListener('DOMContentLoaded', function(){
+    if(!window.MutationObserver) return;
+    var o = new MutationObserver(suivreEditeur);
+    o.observe(r, {attributes:true, attributeFilter:['class']});
+    o.observe(document.body, {attributes:true, attributeFilter:['class']});
+    suivreEditeur();
+  });
   f();
   window.addEventListener('resize', f);
-  window.addEventListener('DOMContentLoaded', function(){
-    f();
-    /* entrer ou sortir du mode édition remet ou enlève le zoom */
-    if (window.MutationObserver && document.body){
-      new MutationObserver(function(){ setTimeout(f, 0); })
-        .observe(document.body, {attributes:true, attributeFilter:['class']});
-    }
-  });
+  document.addEventListener('DOMContentLoaded', f);
   window.addEventListener('load', f);
 })();
 </script>
@@ -444,7 +446,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
   background:#fff; box-shadow:0 8px 26px rgba(60,30,50,.16); border:1px solid rgba(239,40,149,.14);
   font-size:.86rem; font-weight:600;
 }
-@media (max-width:900px){
+@media (max-width:600px){
   .nav-panel nav .nav-item{ display:block; width:100%; }
   .nav-panel nav .nav-item > a{ border-bottom:0; }
   .nav-panel nav .nav-sub{ position:static; opacity:1; visibility:visible; transform:none; padding:0; }
@@ -464,7 +466,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
 <style id="scriptCommeH1">
 /* Les phrases autrefois en script sont des titres H1 : même police et même taille que les H1 */
 .script, .ap-title{ font-family:var(--font-palatino) !important; font-size:3.3rem; line-height:1.12 !important; }
-@media (max-width:900px){ .script, .ap-title{ font-size:2.2rem; } }
+@media (max-width:600px){ .script, .ap-title{ font-size:2.2rem; } }
 </style>
 <style id="stageCardsExtra">
 /* Cartes de stage : image, sous-titre et texte dépliable */
@@ -479,7 +481,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
 .stage-more p, .stage-more li{ font-size:.95rem; color:var(--ink); }
 .stage-more ul{ margin:0 0 1em; padding-left:1.2em; }
 .st-grid{ align-items:start; }
-@media (min-width:901px){
+@media (min-width:601px){
   .st-grid:has(> .stage-card:only-child){ grid-template-columns:minmax(0,520px) !important; justify-content:center; }
   .st-grid:has(> .stage-card:first-child + .stage-card:last-child){ grid-template-columns:repeat(2,minmax(0,460px)) !important; justify-content:center; }
 }
@@ -714,7 +716,7 @@ html,body{ overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none; }
     panel.querySelector('.nav-close').addEventListener('click', function(){ close(true); });
     panel.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a'); if(a && !a.hasAttribute('data-lang')) close(false); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && document.documentElement.classList.contains('nav-open')) close(true); });
-    window.addEventListener('resize', function(){ if(window.innerWidth > 900) close(false); });
+    window.addEventListener('resize', function(){ if(window.innerWidth > 600) close(false); });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
